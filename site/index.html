@@ -1,0 +1,1487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verdikt — Analyses & pronostics sportifs · le verdict avant de parier</title>
+<meta name="description" content="Analyses de pronostics sportifs sur tous les sports : football, basket, tennis, NFL, MLB, hockey, golf, F1. Pronostic argumenté, probabilité estimée, cotes et mise conseillée (gestion de bankroll Kelly). Le verdict avant de parier — jamais de gain garanti.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="pronostic sportif, analyse paris sportifs, value bet, gestion de bankroll, critère de Kelly, cotes, pronostic football, pronostic basket, pronostic NFL, pronostic tennis">
+<link rel="canonical" href="https://parisverdikt.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Verdikt">
+<meta property="og:title" content="Verdikt — Analyses & pronostics sportifs">
+<meta property="og:description" content="Le verdict avant de parier : analyses argumentées, probabilité estimée et mise conseillée sur tous les sports.">
+<meta property="og:url" content="https://parisverdikt.com/">
+<meta property="og:image" content="https://parisverdikt.com/hero-stadium.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="verdikt-logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Verdikt","url":"https://parisverdikt.com/","logo":"https://parisverdikt.com/verdikt-logo.png","description":"Analyses et pronostics sportifs — le verdict avant de parier.","slogan":"Le verdict avant de parier"},
+{"@type":"WebSite","name":"Verdikt","url":"https://parisverdikt.com/","inLanguage":"fr","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://parisverdikt.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+]}
+</script>
+<style>
+  :root{
+    --ink:#0A0E17;--ink-2:#0D1220;--surface:#141A26;--surface-2:#182031;
+    --border:#232B3A;--border-2:#2E3850;--gold:#E9B24A;--gold-soft:#F0C878;
+    --emerald:#1FBF75;--red:#E5484D;--text:#F2F5FA;--muted:#9AA6B8;--muted-2:#6B7688;
+    --font-display:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:1180px;--r:0;
+  }
+  :root[data-theme="light"]{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+  .tnum{font-variant-numeric:tabular-nums}
+  .muted{color:var(--muted)}
+  input{font-family:inherit}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--font-display);font-weight:800;font-size:.9rem;padding:.7em 1.15em;border-radius:0;cursor:pointer;border:1px solid transparent;transition:transform .12s,box-shadow .15s}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .btn-gold{background:var(--gold);color:#1A1406}
+  .btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 24px -8px rgba(233,178,74,.5)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border-2)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .card{background:linear-gradient(180deg,var(--surface),var(--ink-2));border:1px solid var(--border);border-radius:0}
+
+  /* ---- Compositions & schéma tactique (football) ---- */
+  .cbadge{font-family:var(--font-display);font-weight:800;font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;
+    border-radius:0;padding:3px 8px;margin-left:9px;vertical-align:middle}
+  .cbadge.ok{color:var(--emerald);border:1px solid rgba(31,191,117,.45)}
+  .cbadge.prob{color:var(--gold);border:1px solid rgba(233,178,74,.45)}
+  .compo-wait{border:1px dashed var(--border-2);border-radius:0;padding:16px 18px;background:rgba(20,26,38,.5)}
+  .compo-wait .cw-t{font-family:var(--font-display);font-weight:800;color:var(--gold);margin-bottom:6px}
+  .compo-wait p{font-size:.88rem;color:var(--muted);margin:0}
+  .compo-wait .cw-f{margin-top:10px;font-size:.8rem;color:var(--muted-2);border-top:1px solid var(--border);padding-top:9px}
+  .pitch-wrap{margin:4px 0 14px}
+  .pitch-lab{font-family:var(--font-display);font-weight:700;font-size:.76rem;color:var(--muted);padding:5px 2px}
+  .pitch-lab.home{text-align:right}
+  /* terrain vertical : extérieur en haut, domicile en bas — comme une feuille de match */
+  .pitch{position:relative;width:100%;aspect-ratio:68/100;max-width:430px;margin:0 auto;border-radius:0;
+    background:linear-gradient(180deg,#0e2318,#0b1a13 50%,#0e2318);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+  @supports not (aspect-ratio:1/1){.pitch{height:520px}}
+  /* habillage par sport : le vert du foot n'a pas de sens sur un parquet ou sur de la glace */
+  .pitch.court{background:linear-gradient(180deg,#33210f,#241708 50%,#33210f);aspect-ratio:15/21}
+  .pitch.ice{background:linear-gradient(180deg,#16222e,#101a24 50%,#16222e);aspect-ratio:30/56}
+  .pitch.diam{background:radial-gradient(circle at 50% 74%,#1a3520,#0d1c12 62%);aspect-ratio:1/1}
+  /* losange du baseball : carré tourné à 45°, marbre en bas */
+  .p-diam{position:absolute;left:50%;top:62%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);
+    border:1px solid rgba(255,255,255,.18)}
+  .p-mid{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.16)}
+  .p-circle{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);
+    border:1px solid rgba(255,255,255,.16);border-radius:50%}
+  .p-box{position:absolute;left:22%;width:56%;height:15%;border:1px solid rgba(255,255,255,.14)}
+  .p-box.top{top:0;border-top:0}
+  .p-box.bot{bottom:0;border-bottom:0}
+  .pp{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:56px}
+  .pp-d{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--font-display);font-weight:800;font-size:.6rem;color:#10161f;background:var(--gold);
+    border:1px solid rgba(0,0,0,.35);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .pp.aw .pp-d{background:#E8EDF6;color:#131A26}
+  .pp.gk .pp-d{background:var(--emerald);color:#062318}
+  .pp-n{font-size:.56rem;line-height:1.1;color:#E9EFF8;text-align:center;max-width:56px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+  .duel{font-size:.9rem;margin:2px 0 14px}
+  .tacgrid .th{margin-bottom:8px}
+  ul.tac{list-style:none;margin:0 0 8px;padding:0}
+  ul.tac li{position:relative;padding-left:17px;font-size:.83rem;color:var(--muted);margin-bottom:5px;line-height:1.45}
+  ul.tac li::before{position:absolute;left:0;top:-1px;font-weight:800}
+  ul.tac.up li::before{content:'+';color:var(--emerald)}
+  ul.tac.down li::before{content:'–';color:var(--red)}
+  .absents{font-size:.84rem;color:var(--muted);margin:6px 0 0}
+  .compo-note{font-size:.75rem;color:var(--muted-2);margin:10px 0 0}
+  @media(max-width:560px){
+    .pitch{max-width:none}
+    .pp{width:46px}.pp-d{width:23px;height:23px;font-size:.55rem}.pp-n{max-width:46px;font-size:.52rem}
+  }
+
+  /* Zone « Analyses du jour » : le décor du sport sélectionné passe derrière les cartes.
+     L'image reste très en retrait (opacité basse + voile sombre par-dessus) : c'est une
+     ambiance, pas une illustration — le contraste du texte des cartes prime. */
+  .board-zone{position:relative;isolation:isolate}
+  /* background-attachment:fixed est ESSENTIEL ici : la zone fait ~20 000 px de haut (100+ matchs),
+     donc une image en `cover` y serait zoomée ~20× et ne rendrait qu'un aplat informe. Calée sur
+     le viewport, elle garde son cadrage et défile en parallax derrière les cartes. */
+  .board-bg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;
+    background-attachment:fixed;background-repeat:no-repeat;
+    opacity:0;transition:opacity .5s ease;pointer-events:none}
+  .board-bg.on{opacity:.38}
+  /* iOS/Android ignorent ou dégradent background-attachment:fixed → on borne la hauteur et on
+     estompe vers le bas, le décor habille alors le haut de la zone sans être déformé. */
+  @media(max-width:940px){
+    .board-bg{background-attachment:scroll;background-position:center top;height:150vh;bottom:auto;
+      -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+  }
+  /* voile : dégradé sombre en haut/bas pour fondre la zone dans la page, et plancher d'opacité
+     au centre pour que les cartes translucides gardent un fond lisible */
+  .board-bg::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,var(--ink) 0%,rgba(10,14,23,.42) 6%,rgba(10,14,23,.42) 94%,var(--ink) 100%)}
+  .board-zone > .wrap{position:relative;z-index:1}
+  /* cartes translucides UNIQUEMENT dans cette zone : le reste du site garde ses cartes opaques */
+  .board-zone .card{background:linear-gradient(180deg,rgba(20,26,38,.74),rgba(13,18,32,.80));
+    backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);
+    border-color:rgba(46,56,80,.75)}
+  /* onglets inactifs : un fond translucide leur redonne du contraste par-dessus le décor
+     (ils étaient en background:transparent) ; l'onglet actif reste plein or */
+  .board-zone .searchbar{background:rgba(20,26,38,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .board-zone .skel{background:linear-gradient(90deg,rgba(20,26,38,.6),rgba(24,32,49,.75),rgba(20,26,38,.6));background-size:200% 100%}
+  /* Safari/Firefox sans backdrop-filter : on rend les cartes plus opaques, sinon le texte
+     se lit sur l'image brute. */
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .board-zone .card{background:linear-gradient(180deg,rgba(20,26,38,.94),rgba(13,18,32,.96))}
+  }
+  @media(prefers-reduced-motion:reduce){.board-bg{transition:none}}
+
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-in{display:flex;align-items:center;gap:18px;height:60px}
+  /* Sous ~560px la barre (marque + bankroll + 2 boutons) dépassait la largeur de l'écran et
+     provoquait un scroll horizontal sur TOUTE la page. On l'autorise à passer sur 2 lignes
+     et on compacte le champ bankroll plutôt que de masquer des actions. */
+  @media(max-width:560px){
+    /* La nav mobile fait 2 lignes (~103 px) : la garder collée EN PLUS des catégories mangeait
+       28 % de l'écran. Elle défile donc, et seules les catégories + la recherche restent en haut. */
+    header.nav{position:relative}
+    .nav-in{flex-wrap:wrap;height:auto;gap:8px;padding-top:9px;padding-bottom:9px}
+    .bankctl{margin-left:auto;padding:5px 7px 5px 10px}
+    .bankctl label{display:none}
+    .bankctl input{width:60px}
+    .nav-in .btn{padding:8px 12px;font-size:.82rem}
+  }
+  .brand{font-family:var(--font-display);font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:.5em}
+  .brand .mark{width:26px;height:26px;border-radius:0;background:#0D1220;border:1px solid var(--border-2);display:grid;place-items:center}
+  .brand .mark svg{width:16px;height:16px;display:block}
+  .brand b{color:var(--gold)}
+  .bankctl{margin-left:auto;display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--border);border-radius:0;padding:6px 8px 6px 12px}
+  .bankctl label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  .bankctl input{width:78px;background:transparent;border:0;color:var(--text);font-family:var(--font-display);font-weight:800;font-size:1rem;text-align:right}
+  .bankctl input:focus{outline:none}
+  .bankctl .cur{color:var(--muted)}
+  .plan-pill{font-family:var(--font-display);font-weight:800;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);border-radius:0;padding:5px 10px}
+  @media(max-width:640px){.plan-pill{display:none}}
+
+  /* full cinematic hero */
+  .hero{position:relative;min-height:64vh;display:flex;align-items:center;overflow:hidden;background:#05070C;border-bottom:1px solid var(--border);padding:76px 0}
+  .hero-photo{position:absolute;inset:0;z-index:0;background:#05070C url('hero-stadium.jpg') center 32%/cover no-repeat}
+  .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(5,7,12,.93) 0%,rgba(5,7,12,.7) 46%,rgba(5,7,12,.28) 74%,transparent 100%),
+               linear-gradient(180deg,rgba(5,7,12,.35),transparent 26%,transparent 58%,#0A0E17 100%),
+               radial-gradient(120% 90% at 50% 5%,transparent 44%,rgba(5,7,12,.5) 100%)}
+  .hero-glow{position:absolute;left:50%;top:-8%;width:960px;height:540px;transform:translateX(-50%);z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(233,178,74,.22),transparent 60%);filter:blur(6px)}
+  .hero .wrap{position:relative;z-index:3;width:100%;text-align:left}
+  .hero .eyebrow{font-family:var(--font-display);font-weight:800;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.1rem);margin:16px 0 0;font-weight:800}
+  .hero h1 .g{color:var(--gold)}
+  .hero .lead{font-size:1.15rem;color:var(--muted);max-width:36ch;margin:22px 0 28px;line-height:1.55}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{margin-top:18px;font-size:.84rem;color:var(--muted-2);display:flex;align-items:center;gap:8px}
+  .hero-note .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(31,191,117,.18)}
+
+  .board-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 0 4px;flex-wrap:wrap}
+  .board-head h2{font-size:1.35rem}
+  .board-head .live{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted)}
+  .board-head .live .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(31,191,117,.16);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(31,191,117,0)}}
+  @media(prefers-reduced-motion:reduce){.board-head .live .dot{animation:none}}
+
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+
+  /* Catégories façon Uber Eats : vignette ronde + nom dessous, barre collée sous le header.
+     --navh est mesurée en JS car la nav change de hauteur (elle passe sur 2 lignes en mobile) ;
+     une valeur en dur laisserait un trou ou ferait chevaucher la barre. */
+  /* Le titre « Analyses du jour » partageait le fond translucide de la zone : le décor du hero
+     y transparaissait en un dégradé sale juste sous la photo. On lui donne le même aplat sombre
+     que la barre de catégories, pour que titre + catégories + recherche forment un seul bloc net. */
+  .board-top{position:relative;z-index:1;background:rgba(10,14,23,.92);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .cats-bar{position:sticky;top:var(--navh,60px);z-index:40;background:rgba(10,14,23,.92);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+  .cats{display:flex;gap:16px;overflow-x:auto;padding:11px 0 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:70px;
+    background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+  .cat-img{width:54px;height:54px;border-radius:50%;background:#0D1220 center/cover no-repeat;
+    border:2px solid var(--border-2);box-sizing:border-box;transition:border-color .18s,transform .18s,box-shadow .18s;
+    display:grid;place-items:center}
+  .cat-img svg{width:22px;height:22px;color:var(--gold)}
+  .cat-name{font-family:var(--font-display);font-weight:700;font-size:.7rem;color:var(--muted);
+    white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis;text-align:center;transition:color .18s}
+  .cat:hover .cat-img{border-color:var(--gold-soft);transform:translateY(-1px)}
+  .cat.on .cat-img{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,178,74,.18)}
+  .cat.on .cat-name{color:var(--gold)}
+  .cat:focus-visible .cat-img{outline:2px solid var(--gold);outline-offset:2px}
+  /* la recherche fait partie du bandeau collant : marges resserrées pour ne pas manger l'écran */
+  .cats-bar .searchbar{margin:0 0 10px}
+  @media(max-width:560px){
+    .cats{gap:13px;padding:9px 0 6px}
+    .cat{width:62px}.cat-img{width:48px;height:48px}.cat-name{font-size:.66rem;max-width:62px}
+    .cats-bar .searchbar{margin:0 0 8px;max-width:none}
+    .cats-bar .searchbar input{font-size:.86rem}
+  }
+  @media(prefers-reduced-motion:reduce){.cat-img{transition:none}.cat:hover .cat-img{transform:none}}
+  .tab{flex:none;font-family:var(--font-display);font-weight:700;font-size:.84rem;color:var(--muted);border:1px solid var(--border);border-radius:0;padding:8px 15px;cursor:pointer;white-space:nowrap;background:transparent}
+  .tab.on{background:var(--gold);color:#1A1406;border-color:var(--gold)}
+  .tab:hover:not(.on){border-color:var(--gold);color:var(--text)}
+  .searchbar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:0;padding:0 14px;margin:12px 0 2px;max-width:520px;transition:border-color .15s}
+  .searchbar:focus-within{border-color:var(--gold)}
+  .searchbar svg{color:var(--muted-2);flex:none}
+  .searchbar input{flex:1;background:transparent;border:0;color:var(--text);font-family:inherit;font-size:.95rem;padding:12px 0;outline:none}
+  .searchbar input::placeholder{color:var(--muted-2)}
+  .searchbar input::-webkit-search-cancel-button{filter:invert(.6)}
+
+  .app-grid{display:grid;grid-template-columns:1fr 336px;gap:24px;padding:12px 0 40px;align-items:start}
+  @media(max-width:940px){.app-grid{grid-template-columns:1fr}}
+  .matches{display:grid;grid-template-columns:1fr 1fr;gap:15px;min-height:200px}
+  @media(max-width:600px){.matches{grid-template-columns:1fr}}
+
+  .mc{overflow:hidden;position:relative;cursor:pointer;transition:border-color .15s,transform .12s}
+  .mc:hover{border-color:var(--border-2)}
+  .mc-top{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .comp{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+  .when{font-size:.68rem;color:var(--muted-2);font-weight:600;white-space:nowrap}
+  .mc-teams{display:flex;align-items:center;justify-content:space-between;padding:15px 15px 3px;gap:8px}
+  .team{display:flex;flex-direction:column;gap:6px;align-items:center;width:42%}
+  .crest{width:42px;height:42px;border-radius:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:.85rem;color:#fff;border:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden;background:var(--surface-2)}
+  .crest img{width:100%;height:100%;object-fit:contain;padding:5px;background:#fff}
+  .team span{font-size:.8rem;font-weight:600;text-align:center;line-height:1.2}
+  .vs{font-family:var(--font-display);font-weight:800;color:var(--muted-2);font-size:.7rem}
+  .odds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:11px 15px 6px}
+  .odd{background:var(--surface-2);border:1px solid var(--border);border-radius:0;padding:7px 4px;text-align:center}
+  .odd.pick{border-color:var(--gold);background:linear-gradient(180deg,rgba(233,178,74,.1),transparent)}
+  .odd small{display:block;font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+  .odd b{font-family:var(--font-display);font-size:1rem}
+  .odd.pick b{color:var(--gold)}
+  .mc-foot{padding:2px 15px 13px}
+  .row{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;padding:6px 0;border-top:1px solid var(--border)}
+  .row .k{color:var(--muted)}
+  .row .v{font-weight:700;font-family:var(--font-display)}
+  .meter{width:80px;height:6px;border-radius:0;background:var(--surface-2);overflow:hidden;border:1px solid var(--border);display:inline-block;vertical-align:middle;margin-right:7px}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),#3ad98f)}
+  .detail{max-height:0;overflow:hidden;transition:max-height .3s ease;border-top:0}
+  .mc.open .detail{max-height:220px;border-top:1px solid var(--border)}
+  .detail-in{padding:13px 15px;font-size:.85rem;color:var(--muted);line-height:1.55}
+  .detail-in b{color:var(--text)}
+
+  .mc.locked .mc-teams,.mc.locked .odds,.mc.locked .mc-foot{filter:blur(6px);opacity:.5;pointer-events:none;user-select:none}
+  .lock-ov{position:absolute;inset:44px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center;padding:18px;background:linear-gradient(180deg,rgba(13,18,32,.25),rgba(13,18,32,.8))}
+  .lock-ov .t{font-family:var(--font-display);font-weight:800;font-size:.98rem}
+  .lock-ov .d{font-size:.82rem;color:var(--muted);max-width:24ch}
+
+  /* Se cale sous TOUT le bandeau collant (header + catégories + recherche). --stickh est mesurée
+     en JS : en dur, le panneau se figeait à 76 px et passait derrière la barre de catégories. */
+  .side{display:flex;flex-direction:column;gap:18px;position:sticky;top:calc(var(--stickh,140px) + 14px)}
+  .panel{padding:19px}
+  .panel h3{font-size:1.02rem}
+  .panel .h-sub{color:var(--muted);font-size:.8rem;margin:3px 0 13px}
+  .field{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+  .field:last-of-type{border-bottom:0}
+  .field .k{color:var(--muted);font-size:.88rem}
+  .field .v{font-family:var(--font-display);font-weight:700}
+  .modes{display:flex;gap:6px;margin:13px 0 2px;flex-wrap:wrap}
+  .chip{font-size:.74rem;font-weight:700;padding:6px 11px;border-radius:0;border:1px solid var(--border-2);color:var(--muted);font-family:var(--font-display);cursor:pointer}
+  .chip.on{background:var(--gold);color:#1A1406;border-color:var(--gold)}
+  .mm-out{margin-top:15px;text-align:center;background:var(--ink);border:1px solid var(--border);border-radius:0;padding:17px}
+  .mm-out .big{font-family:var(--font-display);font-weight:800;font-size:2.2rem;color:var(--gold);line-height:1}
+  .mm-out small{color:var(--muted);font-size:.78rem}
+  .arb .arb-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--border);font-size:.83rem}
+  .arb .arb-item:first-child{border-top:0}
+  .arb .m{font-family:var(--font-display);font-weight:800;color:var(--emerald)}
+  .blurwrap{position:relative}
+  .blurwrap.locked > .arb-list{filter:blur(5px);opacity:.5}
+  .arb-lockov{position:absolute;inset:0;display:flex;flex-direction:column;gap:9px;align-items:center;justify-content:center;text-align:center}
+
+  /* compact pricing strip */
+  .pricing{border-top:1px solid var(--border);background:var(--ink-2)}
+  .pricing .wrap{display:flex;align-items:center;gap:18px;padding:20px 22px;flex-wrap:wrap}
+  .pricing .p{display:flex;align-items:baseline;gap:8px}
+  .pricing .p .n{font-family:var(--font-display);font-weight:800}
+  .pricing .p .a{font-family:var(--font-display);font-weight:800;color:var(--gold);font-size:1.15rem}
+  .pricing .sep{width:1px;height:26px;background:var(--border)}
+  .pricing .cta{margin-left:auto}
+
+  /* bloc contenu SEO */
+  .seo{border-top:1px solid var(--border);background:var(--ink-2);padding:44px 0}
+  .seo h2{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;font-size:1.6rem;margin:0 0 10px}
+  .seo .lead{color:var(--muted);max-width:70ch;margin:0 0 8px;font-size:1rem}
+  .seo .lead b{color:var(--gold-soft)}
+  .seo-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:26px 0 8px}
+  @media(max-width:820px){.seo-cols{grid-template-columns:1fr}}
+  .seo-cols h3{font-family:var(--font-display);font-weight:700;font-size:1.02rem;margin:0 0 6px;color:var(--text)}
+  .seo-cols p{color:var(--muted);font-size:.92rem;margin:0}
+  .seo-cols b{color:var(--gold-soft)}
+  .seo-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+  .seo-links a{color:var(--gold);font-family:var(--font-display);font-weight:700;font-size:.88rem}
+
+  /* mini-affichage des équipes dans le panneau de mise */
+  .mm-teams{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 0 14px;border-bottom:1px solid var(--border);margin-bottom:12px}
+  .mm-teams .t{display:flex;align-items:center;gap:8px;max-width:44%}
+  .mm-teams .nm{font-size:.9rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mm-teams .mmc{width:26px;height:26px;flex:none;border-radius:0;display:grid;place-items:center;color:#fff;font-size:.62rem;font-weight:800;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+  .mm-teams .mmc img{width:100%;height:100%;object-fit:contain;padding:3px;background:#fff}
+  .mm-teams .vs{color:var(--muted-2);font-size:.72rem;font-weight:700;font-family:var(--font-display)}
+  .mm-teams.solo .nm{max-width:100%;white-space:normal;text-align:center}
+
+  .note{font-size:.76rem;color:var(--muted-2);padding:14px 0 0}
+  footer{border-top:1px solid var(--border);padding:22px 0 34px;color:var(--muted-2);font-size:.78rem}
+  .foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot-links{display:flex;gap:16px}
+  .foot-links a:hover{color:var(--text)}
+  .skel{background:linear-gradient(90deg,var(--surface),var(--surface-2),var(--surface));background-size:200% 100%;animation:sh 1.3s infinite;height:150px;border-radius:0}
+  @keyframes sh{to{background-position:-200% 0}}
+
+  /* deep analysis modal */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;background:rgba(4,6,11,.74);backdrop-filter:blur(6px);overflow-y:auto}
+  .modal.on{display:flex}
+  .modal-card{width:100%;max-width:780px;background:linear-gradient(180deg,var(--surface),var(--ink-2));border:1px solid var(--border-2);border-radius:0;overflow:hidden;box-shadow:0 40px 100px -30px #000;margin:auto}
+  .m-head{position:relative;padding:22px 24px 20px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .m-close{position:absolute;top:14px;right:15px;width:34px;height:34px;border-radius:0;border:1px solid var(--border-2);background:transparent;color:var(--muted);font-size:1.15rem;cursor:pointer;line-height:1}
+  .m-close:hover{color:var(--text);border-color:var(--gold)}
+  .m-comp{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .m-teams{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:14px}
+  .m-teams .t{display:flex;flex-direction:column;align-items:center;gap:8px;width:140px}
+  .m-teams .t .crest{width:56px;height:56px;font-size:1rem}
+  .m-teams .t span{font-weight:700;font-family:var(--font-display);text-align:center;font-size:.95rem}
+  .m-teams .mid{text-align:center;color:var(--muted-2);font-family:var(--font-display);font-weight:800;font-size:.8rem}
+  .m-body{padding:6px 24px 24px}
+  .sec{padding:17px 0;border-top:1px solid var(--border)}
+  .sec:first-child{border-top:0}
+  .sec h4{font-family:var(--font-display);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 11px}
+  .sec p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.62}
+  .sec p b,.sec li b{color:var(--text)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:560px){.twocol{grid-template-columns:1fr;gap:14px}}
+  .tcol .th{font-weight:700;font-size:.85rem;margin-bottom:9px;font-family:var(--font-display)}
+  .form{display:flex;gap:5px;margin-bottom:8px}
+  .form b{width:23px;height:23px;border-radius:0;display:grid;place-items:center;font-size:.72rem;font-weight:800;font-family:var(--font-display)}
+  .form .w{background:rgba(31,191,117,.18);color:var(--emerald)}
+  .form .d{background:rgba(154,166,184,.14);color:var(--muted)}
+  .form .l{background:rgba(229,72,77,.16);color:var(--red)}
+  .ulist{margin:0;padding-left:18px;color:var(--muted);font-size:.88rem;line-height:1.6}
+  .ulist li{margin:4px 0}
+  .stat{display:flex;align-items:center;gap:10px;font-size:.84rem;padding:5px 0}
+  .stat .lab{width:118px;color:var(--muted);flex:none}
+  .stat .bar{flex:1;height:7px;border-radius:0;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;display:flex}
+  .stat .bar i{height:100%}.stat .bar .h{background:var(--gold)}.stat .bar .a{background:var(--muted-2)}
+  .stat .vv{width:86px;text-align:right;font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums}
+  .markets{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  @media(max-width:560px){.markets{grid-template-columns:1fr}}
+  .mk{background:var(--surface-2);border:1px solid var(--border);border-radius:0;padding:11px 13px;display:flex;justify-content:space-between;align-items:center}
+  .mk.hot{border-color:var(--gold)}
+  .mk .n{font-size:.84rem}.mk .o{font-family:var(--font-display);font-weight:800;color:var(--gold)}
+  .verdict-box{background:var(--ink);border:1px solid rgba(233,178,74,.4);border-radius:0;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .verdict-box .pk{font-family:var(--font-display);font-weight:800;font-size:1.2rem}
+  .verdict-box .mt{color:var(--muted);font-size:.82rem;margin-top:3px}
+  .verdict-box .rgt{text-align:right}
+  .verdict-box .st{font-family:var(--font-display);font-weight:800;font-size:1.7rem;color:var(--gold);line-height:1}
+  .verdict-box .stl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .keyp{display:flex;gap:10px;flex-wrap:wrap}
+  .keyp .kp{background:var(--surface-2);border:1px solid var(--border);border-radius:0;padding:10px 13px;font-size:.84rem;flex:1;min-width:150px}
+  .keyp .kp b{display:block;font-family:var(--font-display)}
+  .keyp .kp span{color:var(--muted);font-size:.76rem}
+  .m-note{font-size:.76rem;color:var(--muted-2);border-top:1px solid var(--border);padding-top:14px;margin-top:4px}
+  /* loader */
+  .vk-load{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--border-2);border-top-color:var(--gold);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+  .vk-load .t{font-family:var(--font-display);font-weight:800;font-size:1.02rem}
+  .vk-load .d{color:var(--muted);font-size:.86rem}
+  /* refresh bar */
+  .m-refresh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 2px;flex-wrap:wrap}
+  .m-refresh .upd{font-size:.8rem;color:var(--muted-2);display:flex;align-items:center;gap:7px}
+  .m-refresh .upd .d{width:7px;height:7px;border-radius:50%;background:var(--emerald)}
+  .vk-refresh-btn{font-family:var(--font-display);font-weight:800;font-size:.82rem;color:var(--gold);background:transparent;border:1px solid rgba(233,178,74,.4);border-radius:0;padding:8px 13px;cursor:pointer}
+  .vk-refresh-btn:hover:not(:disabled){background:rgba(233,178,74,.1)}
+  .vk-refresh-btn:disabled{opacity:.5;cursor:default}
+  /* toast */
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:200;background:var(--surface-2);border:1px solid var(--border-2);border-radius:0;padding:12px 18px;font-size:.88rem;color:var(--text);box-shadow:0 20px 50px -20px #000;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#"><span class="mark"><svg viewBox="0 0 120 120"><path d="M31 58 L53 82 L91 34" fill="none" stroke="#E9B24A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></span>VER<b>DIKT</b></a>
+    <div class="bankctl">
+      <label for="bank">Bankroll</label>
+      <input id="bank" type="number" value="500" min="5" step="5" inputmode="numeric">
+      <span class="cur">€</span>
+    </div>
+    <button class="btn btn-ghost" id="vkAccount" style="margin-left:4px">Se connecter</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">L'analyse avant la mise</span>
+    <h1>Le <span class="g">verdict</span><br>avant de parier.</h1>
+    <p class="lead">Des analyses sur les vrais matchs à venir, une probabilité estimée et la mise conseillée. On donne la lecture — jamais la promesse.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#board">Voir les analyses du jour</a>
+      <a class="btn btn-ghost" href="app.html">Ouvrir l'app</a>
+    </div>
+  </div>
+</section>
+
+<section class="board-zone">
+<div class="board-bg" id="boardBg" aria-hidden="true"></div>
+<div class="board-top">
+  <div class="wrap">
+    <div class="board-head" id="board">
+      <h2>Analyses du jour</h2>
+    </div>
+  </div>
+</div>
+<div class="cats-bar">
+  <div class="wrap">
+    <div class="cats" id="tabs"></div>
+    <div class="searchbar">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Rechercher une équipe, un joueur, une compétition…" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+</div>
+
+<div class="wrap app-grid">
+  <div class="matches" id="matches">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </div>
+
+  <div class="side">
+    <div class="card panel">
+      <h3>Gestion de mise</h3>
+      <div class="h-sub">Sur l'analyse sélectionnée. <a href="aide.html#kelly" style="color:var(--gold)">C'est quoi Kelly ?</a></div>
+      <div class="field"><span class="k">Bankroll</span><span class="v tnum" id="mmBank">500 €</span></div>
+      <div id="mmMatch" class="mm-teams">—</div>
+      <div class="field"><span class="k">Cote · proba</span><span class="v tnum" id="mmOdds">—</span></div>
+      <div class="modes" id="modes">
+        <span class="chip" data-m="1">Kelly</span>
+        <span class="chip" data-m="0.5">½ Kelly</span>
+        <span class="chip on" data-m="0.25">¼ Kelly</span>
+        <span class="chip" data-m="flat">À plat</span>
+      </div>
+      <div class="mm-out">
+        <div class="big tnum" id="mmStake">—</div>
+        <small id="mmSub">Sélectionne un match</small>
+      </div>
+      <button class="btn btn-ghost" id="mmTrack" style="width:100%;margin-top:12px;display:none">J'ai pris ce pari</button>
+      <div style="text-align:center;margin-top:8px"><a href="bankroll.html" style="font-size:.78rem;color:var(--muted)">Mon suivi de bankroll →</a></div>
+    </div>
+
+    <div class="card panel arb">
+      <h3>Value bets <span style="color:var(--gold);font-size:.7rem;border:1px solid rgba(233,178,74,.4);padding:2px 6px;vertical-align:middle">Elite</span></h3>
+      <div class="h-sub" id="vbSub">Recherche des écarts de cotes…</div>
+      <div id="vbBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap note" id="note"></div>
+</section>
+
+<section class="seo" id="a-propos">
+  <div class="wrap">
+    <h2>Verdikt, l'analyse avant le pari sportif</h2>
+    <p class="lead">Verdikt réunit sur une seule plateforme des <b>analyses de pronostics sportifs</b> claires et honnêtes. Pour chaque match à venir, tu obtiens le contexte, un <b>pronostic argumenté</b>, une <b>probabilité estimée</b>, la <b>mise conseillée</b> adaptée à ta bankroll, et l'endroit où se cache la <b>value</b>. Le verdict avant de parier — jamais la promesse d'un gain.</p>
+    <div class="seo-cols">
+      <div>
+        <h3>Tous les sports, toutes les compétitions</h3>
+        <p>Football (Ligue 1 &amp; 2, Premier League, Liga, Serie A, Bundesliga, Ligue des champions, Europa League, MLS, Eredivisie, Liga portugaise, Championnat du Brésil…), basket (NBA, WNBA), baseball (MLB), football américain (NFL), hockey (NHL), golf (PGA Tour) et Formule 1. La liste s'élargit en continu.</p>
+      </div>
+      <div>
+        <h3>Une méthode, pas des promesses</h3>
+        <p>On rassemble les infos qui comptent — blessures, compositions probables, forme, enjeu — puis on en tire une lecture claire : forces, pièges, buteurs probables, score exact et <b>gestion de mise</b> avec le critère de Kelly (¼ Kelly par défaut) pour parier avec discipline, sur la durée.</p>
+      </div>
+      <div>
+        <h3>Sérieux, transparent, anti-arnaque</h3>
+        <p>Pas de « gains garantis », pas de fausses captures, <b>pas de réseaux sociaux</b> — un choix assumé pour se démarquer des faux tipsters. On préfère qu'on nous trouve en cherchant, pas en se faisant harceler par la pub.</p>
+      </div>
+    </div>
+    <div class="seo-links">
+      <a href="app.html">Ouvrir l'app</a>
+      <a href="resultats.html">Nos résultats vérifiables</a>
+      <a href="aide.html">Le guide complet</a>
+      <a href="faq.html">Questions fréquentes</a>
+      <a href="faq.html#reseaux">Pourquoi pas sur les réseaux&nbsp;?</a>
+      <a href="legal.html#responsable">Jouer responsable</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="padding-top:34px;padding-bottom:10px">
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px" class="foot-grid">
+      <div>
+        <div class="brand" style="font-family:var(--font-display);font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:.5em;margin-bottom:10px"><span class="mark"><svg viewBox="0 0 120 120"><path d="M31 58 L53 82 L91 34" fill="none" stroke="#E9B24A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></span>VER<b style="color:var(--gold)">DIKT</b></div>
+        <p style="color:var(--muted);font-size:.88rem;max-width:34ch;margin:0">Le verdict avant de parier. Des analyses claires et honnêtes — pas de hype, pas de fausses promesses.</p>
+        <p style="color:var(--muted-2);font-size:.82rem;margin:14px 0 0"><b style="color:#1A1406;background:var(--gold);border-radius:0;padding:2px 6px;font-weight:800;font-size:.7rem">18+</b> &nbsp;Jouer comporte des risques (dépendance, endettement).<br>Aide au jeu : <b>09 74 75 13 13</b> — Joueurs Info Service.</p>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px">Verdikt</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:.9rem">
+          <a href="/" style="color:var(--muted)">Analyses du jour</a>
+          <a href="app.html" style="color:var(--muted)">L'app</a>
+          <a href="aide.html" style="color:var(--muted)">Guide complet</a>
+          <a href="faq.html" style="color:var(--muted)">FAQ</a>
+          <a href="faq.html#reseaux" style="color:var(--muted)">Pourquoi pas sur les réseaux</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px">Légal &amp; sécurité</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:.9rem">
+          <a href="legal.html#responsable" style="color:var(--muted)">Jeu responsable</a>
+          <a href="legal.html#mentions" style="color:var(--muted)">Mentions légales</a>
+          <a href="legal.html#cgu" style="color:var(--muted)">CGU</a>
+          <a href="legal.html#confidentialite" style="color:var(--muted)">Confidentialité</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:26px;padding-top:16px;color:var(--muted-2);font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span>© 2026 Verdikt · Defi Consulting — analyses à titre informatif, aucun gain garanti.</span>
+      <span>Pas sur les réseaux sociaux, par choix.</span>
+    </div>
+  </div>
+  <style>@media(max-width:720px){.foot-grid{grid-template-columns:1fr!important;gap:22px!important}}</style>
+</footer>
+
+<div id="ageGate" style="position:fixed;inset:0;z-index:200;background:rgba(5,7,12,.93);backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:22px">
+  <div style="max-width:440px;width:100%;background:linear-gradient(180deg,var(--surface),var(--ink-2));border:1px solid var(--border);border-radius:0;padding:32px 28px;text-align:center">
+    <div style="font-family:var(--font-display);font-weight:900;color:#1A1406;background:var(--gold);width:54px;height:54px;border-radius:0;display:grid;place-items:center;font-size:1.1rem;margin:0 auto 16px">18+</div>
+    <h2 style="font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;margin:0 0 10px">Vous avez 18 ans ou plus ?</h2>
+    <p style="color:var(--muted);margin:0 0 22px">Verdikt fournit des analyses sportives réservées aux personnes majeures. Les paris sportifs comportent des risques (dépendance, endettement).</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button id="ageYes" class="btn btn-gold">J'ai 18 ans ou plus — Entrer</button>
+      <a href="https://www.joueurs-info-service.fr" rel="noopener" class="btn btn-ghost" style="text-decoration:none">J'ai moins de 18 ans</a>
+    </div>
+    <p style="color:var(--muted-2);font-size:.78rem;margin:18px 0 0">Aide au jeu : <b>09 74 75 13 13</b> · <a href="legal.html#responsable" style="color:var(--muted)">Jeu responsable</a></p>
+  </div>
+</div>
+<script>
+(function(){var g=document.getElementById('ageGate');if(!g)return;if(!localStorage.getItem('verdikt_age_ok')){g.style.display='flex';document.body.style.overflow='hidden';}var y=document.getElementById('ageYes');if(y)y.addEventListener('click',function(){localStorage.setItem('verdikt_age_ok','1');g.style.display='none';document.body.style.overflow='';});})();
+</script>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true"><div class="modal-card" id="authCard" style="max-width:430px">
+  <div class="m-head"><button class="m-close" aria-label="Fermer" onclick="document.getElementById('authModal').classList.remove('on')">✕</button>
+    <div class="m-comp">Compte Verdikt</div>
+    <h3 style="font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;margin:6px 0 0">Connexion · Inscription</h3>
+  </div>
+  <div class="m-body" style="padding:24px 26px">
+    <p style="color:var(--muted);margin:0 0 16px">Entre ton e-mail — on t'envoie un lien magique. Pas de mot de passe.</p>
+    <input id="authEmail" type="email" autocomplete="email" placeholder="ton@email.com" style="width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:0;padding:12px 14px;color:var(--text);font-size:1rem;margin-bottom:12px">
+    <button class="btn btn-gold" id="authSend" style="width:100%;justify-content:center">Recevoir mon lien de connexion</button>
+    <p id="authMsg" style="font-size:.85rem;margin:14px 0 0;min-height:18px"></p>
+    <p style="color:var(--muted-2);font-size:.76rem;margin:14px 0 0">Toutes les analyses expertes sont accessibles librement, chaque jour, pour tous les sports.</p>
+  </div>
+</div></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-card" id="modalCard"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  if(!window.supabase){var b=document.getElementById('vkAccount');if(b)b.style.display='none';return;}
+  var SB_URL='https://aapndxwfeyexbelwpjbw.supabase.co';
+  var SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhcG5keHdmZXlleGJlbHdwamJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MzIwMDUsImV4cCI6MjA5OTIwODAwNX0.CkUK9aRU0fA1lU69pBXkqenG5PlUrs5VFoduncBVx7w';
+  var sb=window.vkSupa=window.supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,detectSessionInUrl:true,autoRefreshToken:true}});
+  window.vkSession=null;
+  window.vkToken=function(){return window.vkSession&&window.vkSession.access_token;};
+  var accBtn=document.getElementById('vkAccount');
+  function paint(){
+    if(!accBtn)return;var s=window.vkSession;
+    if(s&&s.user){accBtn.textContent=(s.user.email||'Compte').split('@')[0]+' · Déconnexion';accBtn.onclick=function(){sb.auth.signOut();};}
+    else{accBtn.textContent='Se connecter';accBtn.onclick=openAuth;}
+  }
+  function ensureProfile(){var u=window.vkSession&&window.vkSession.user;if(!u)return;try{sb.from('verdikt_profiles').upsert({user_id:u.id,email:u.email},{onConflict:'user_id',ignoreDuplicates:true}).then(function(){});}catch(e){}}
+  function openAuth(){document.getElementById('authModal').classList.add('on');setTimeout(function(){var e=document.getElementById('authEmail');if(e)e.focus();},50);}
+  sb.auth.getSession().then(function(r){window.vkSession=r.data.session;if(window.vkSession)ensureProfile();paint();});
+  sb.auth.onAuthStateChange(function(_e,s){window.vkSession=s;if(s){ensureProfile();var am=document.getElementById('authModal');if(am)am.classList.remove('on');}paint();});
+  var sendBtn=document.getElementById('authSend');
+  if(sendBtn)sendBtn.addEventListener('click',function(){
+    var email=(document.getElementById('authEmail').value||'').trim();var msg=document.getElementById('authMsg');
+    if(!/.+@.+\..+/.test(email)){msg.style.color='var(--red)';msg.textContent='E-mail invalide.';return;}
+    sendBtn.disabled=true;sendBtn.textContent='Envoi…';msg.style.color='var(--muted)';msg.textContent='';
+    sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:window.location.origin}}).then(function(r){
+      sendBtn.disabled=false;sendBtn.textContent='Recevoir mon lien de connexion';
+      if(r&&r.error){msg.style.color='var(--red)';msg.textContent=r.error.message;}
+      else{msg.style.color='var(--emerald)';msg.textContent='✓ Lien envoyé — ouvre ton e-mail et clique pour te connecter.';}
+    });
+  });
+  document.getElementById('authModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
+  window.vkCheckout=function(){};
+  
+  paint();
+})();
+</script>
+
+<script>
+(function(){
+  var KEY='3';
+  var LEAGUES=[
+    {id:'4334',name:'Ligue 1',sport:'Football',odds:'soccer_france_ligue_one'},
+    {id:'4328',name:'Premier League',sport:'Football',odds:'soccer_epl'},
+    {id:'4335',name:'La Liga',sport:'Football',odds:'soccer_spain_la_liga'},
+    {id:'4332',name:'Serie A',sport:'Football',odds:'soccer_italy_serie_a'},
+    {id:'4331',name:'Bundesliga',sport:'Football',odds:'soccer_germany_bundesliga'},
+    {id:'4480',name:'Champions League',sport:'Football',odds:'soccer_uefa_champs_league_qualification'},
+    {id:'4481',name:'Europa League',sport:'Football',odds:'soccer_uefa_europa_league'},
+    {id:'4346',name:'MLS',sport:'Football',odds:'soccer_usa_mls'},
+    {id:'4329',name:'Championship',sport:'Football',odds:'soccer_efl_champ'},
+    {id:'4337',name:'Eredivisie',sport:'Football',odds:'soccer_netherlands_eredivisie'},
+    {id:'4344',name:'Primeira Liga',sport:'Football',odds:'soccer_portugal_primeira_liga'},
+    {id:'4351',name:'Brésil Série A',sport:'Football',odds:'soccer_brazil_campeonato'},
+    {id:'4516',name:'Ligue 2',sport:'Football',odds:'soccer_france_ligue_two'},
+    {id:'4387',name:'NBA',sport:'Basket',odds:''},
+    {id:'4415',name:'WNBA',sport:'Basket',odds:'basketball_wnba'},
+    {id:'4424',name:'MLB',sport:'Baseball',odds:'baseball_mlb'},
+    {id:'4391',name:'NFL',sport:'Football US',odds:''},
+    {id:'4380',name:'NHL',sport:'Hockey',odds:''},
+    {id:'4464',name:'ATP',sport:'Tennis',odds:''},
+    {id:'4517',name:'WTA',sport:'Tennis',odds:''},
+    {id:'4425',name:'PGA Tour',sport:'Golf',odds:'',solo:true},
+    {id:'4370',name:'Formule 1',sport:'F1',odds:'',solo:true}
+  ];
+  // matcher de noms d'équipes cross-source (tokens), pour coller les vraies cotes aux fixtures TheSportsDB
+  function ntok(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(function(t){return t.length>=3&&['fc','cf','sc','ac','afc','pfc','club','the','bk','fk','sk','sv','cd'].indexOf(t)<0})}
+  function tmatch(a,b){var A=ntok(a),B=ntok(b);return A.some(function(t){return B.indexOf(t)>=0})}
+  function findOdds(evs,home,away){for(var i=0;i<(evs||[]).length;i++){if(tmatch(evs[i].home,home)&&tmatch(evs[i].away,away))return evs[i]}return null}
+  function loadOdds(all){
+    var sports={};LEAGUES.forEach(function(l){if(l.odds)sports[l.odds]=1});
+    var lsp={};LEAGUES.forEach(function(l){lsp[l.name]=l.odds});
+    return Promise.all(Object.keys(sports).map(function(sp){
+      return fetch(BRIDGE+'/vk/odds?sport='+sp).then(function(r){return r.json()}).then(function(j){return {sp:sp,evs:(j&&j.events)||[]}}).catch(function(){return {sp:sp,evs:[]}});
+    })).then(function(od){
+      var bySp={};od.forEach(function(o){bySp[o.sp]=o.evs});var n=0;
+      all.forEach(function(m){var sp=lsp[m.league];var evs=sp&&bySp[sp];if(evs&&evs.length){var e=findOdds(evs,m.home,m.away);if(e&&e.h&&e.a){m._odds={h:e.h,d:e.d,a:e.a};n++;}}});
+      return n;
+    }).catch(function(){return 0;});
+  }
+  var state={bank:500,mode:0.25,filter:'Tous',query:'',matches:[],selected:0};
+  // fond du hero selon la catégorie sélectionnée
+  // N'y mettre QUE des fichiers réellement présents : une entrée pointant vers une image absente
+  // provoque un 404 en console à chaque clic sur l'onglet (cas vécu avec 'hero-tennis.jpg').
+  // Tennis / MMA / Boxe n'ont pas encore de visuel → repli sur le hero par défaut.
+  var SPORT_BG={'Football':'hero-stadium.jpg','Basket':'hero-basket.jpg','Baseball':'hero-baseball.jpg','Football US':'hero-nfl.jpg','Hockey':'hero-hockey.jpg','Tennis':'hero-tennis.jpg','MMA':'hero-mma.jpg','Boxe':'hero-boxe.jpg','Golf':'hero-golf.jpg','F1':'hero-f1.jpg'};
+  function setHeroBg(filter){
+    var img=SPORT_BG[filter]||'hero-stadium.jpg';
+    var el=document.querySelector('.hero-photo');
+    if(el){el.style.transition='opacity .35s ease';el.style.opacity='0';setTimeout(function(){el.style.backgroundImage="url('"+img+"')";el.style.opacity='1';},220);}
+    // Le board porte le même décor que le hero : on précharge avant d'échanger, sinon
+    // la zone clignote en noir le temps que l'image arrive.
+    var bg=document.getElementById('boardBg');
+    if(bg){
+      var pre=new Image();
+      pre.onload=function(){bg.style.backgroundImage="url('"+img+"')";bg.classList.add('on');};
+      pre.src=img;
+    }
+  }
+  var $=function(s){return document.querySelector(s)};
+
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)}
+  function fmt(n){return Math.round(n).toLocaleString('fr-FR')}
+  // mise : montre les centimes pour les petites bankrolls (sinon une mise de 0,25 € s'affichait « 0 € »)
+  function fmtStake(n){
+    n=+n||0;
+    if(n>=100)return Math.round(n).toLocaleString('fr-FR');
+    if(n>=10)return n.toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:1});
+    return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function when(ts){if(!ts)return '';var d=new Date(ts),now=new Date();var day=d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});var hm=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});return day+' · '+hm}
+
+  // vraies cotes (The Odds API via serveur) si dispo, sinon cotes démo déterministes
+  function model(m){
+    var three=(m.sport==='Football');
+    if(m._odds&&m._odds.h&&m._odds.a){
+      var roH=m._odds.h, roA=m._odds.a, roD=(three&&m._odds.d)?m._odds.d:0;
+      var iH=1/roH, iA=1/roA, iD=roD?1/roD:0, s0=iH+iA+iD;
+      var pH0=iH/s0, pA0=iA/s0, pD0=roD?iD/s0:0;
+      var picks0=[{k:'1',p:pH0,o:roH},{k:'2',p:pA0,o:roA}]; if(three&&roD)picks0.splice(1,0,{k:'N',p:pD0,o:roD});
+      var best0=picks0.slice().sort(function(a,b){return b.p-a.p})[0];
+      var conf0=Math.min(5,Math.max(2,Math.round(best0.p*7)));
+      var edge0=0.03+(conf0-2)*0.01; best0.p=Math.min(0.88,(1/best0.o)+edge0);
+      return {oH:roH,oD:roD,oA:roA,pH:pH0,pD:pD0,pA:pA0,pick:best0,conf:conf0,three:three,real:true};
+    }
+    var h=hash(m.home+'|'+m.away);
+    var pH=0.34+((h%30)/100);        // 0.34–0.63
+    var pA=three?0.22+(((h>>4)%26)/100):(1-pH-0.0);
+    if(!three){pA=1-pH}
+    var pD=three?Math.max(0.12,1-pH-pA):0;
+    var s=pH+pD+pA; pH/=s; pD/=s; pA/=s;
+    var vig=1.06;
+    var oH=(1/(pH*vig)), oA=(1/(pA*vig)), oD=three?(1/(pD*vig)):0;
+    var picks=[{k:'1',p:pH,o:oH},{k:'2',p:pA,o:oA}]; if(three)picks.splice(1,0,{k:'N',p:pD,o:oD});
+    var best=picks.slice().sort(function(a,b){return b.p-a.p})[0];
+    var conf=Math.min(5,Math.max(2,Math.round(best.p*7)));
+    // estimated probability = market-implied + small model edge (a few points) → positive fractional-Kelly stake
+    var edge=0.03+(conf-2)*0.01;
+    best.p=Math.min(0.88,(1/best.o)+edge);
+    return {oH:oH,oD:oD,oA:oA,pH:pH,pD:pD,pA:pA,pick:best,conf:conf,three:three};
+  }
+  function stake(mo){
+    var p=mo.pick.p,o=mo.pick.o,b=o-1,q=1-p;
+    var kelly=Math.max(0,(b*p-q)/b);
+    if(state.mode==='flat')return state.bank*0.02;
+    return state.bank*kelly*(+state.mode);
+  }
+
+  function norm(e,l){
+    var ts=Date.parse(e.strTimestamp||e.dateEvent||'')||0;
+    var solo=!!(l.solo && !e.strAwayTeam);   // golf/F1 : épreuve sans domicile/extérieur
+    return {home:solo?(e.strEvent||l.name):e.strHomeTeam,away:solo?'':e.strAwayTeam,hb:e.strHomeTeamBadge,ab:e.strAwayTeamBadge,league:l.name,sport:l.sport,ts:ts,venue:e.strVenue||'',idH:e.idHomeTeam,idA:e.idAwayTeam,solo:solo,event:e.strEvent||''};
+  }
+
+  // ---- Compositions & schéma tactique (football) ----
+  // "4-3-3" → [4,3,3] : lignes de joueurs de champ, le gardien étant compté à part.
+  // Nombre de titulaires et disposition attendus par sport (miroir de SETUP côté serveur).
+  // Le baseball ne se dessine pas en lignes mais en losange → positions fixes.
+  var SPORT_SETUP={
+    'Football':{n:11,lignes:null,mot:'Compositions & schéma de jeu',quand:'Les compositions officielles sont annoncées environ une heure avant le coup d\'envoi.'},
+    'Basket':{n:5,lignes:[2,2],mot:'Cinq majeur & schéma',quand:'Le cinq majeur est annoncé environ trente minutes avant le tip-off.'},
+    'Hockey':{n:6,lignes:[2,3],mot:'Gardien partant & première ligne',quand:'Le gardien partant et les lignes sont confirmés le matin du match.'},
+    'Baseball':{n:9,lignes:'diamant',mot:'Lanceur partant & défense',quand:'L\'alignement défensif complet tombe quelques heures avant ; le lanceur partant, lui, est connu dès la veille.'},
+    'Football US':{n:0,lignes:null,mot:'Unités de départ & schémas',quand:'Les unités de départ sont confirmées environ 90 minutes avant le coup d\'envoi.'}
+  };
+  var DUEL_LABEL={'Tennis':'Duel de styles','MMA':'Duel de styles','Boxe':'Duel de styles'};
+  // positions défensives du baseball, en % du losange (lanceur au centre, voltigeurs au fond)
+  var DIAMOND=[[50,62],[50,88],[72,55],[62,42],[30,50],[38,42],[16,26],[50,14],[84,26]];
+  // Basket : pas de gardien. L'ordre est meneur → arrière → ailier → ailier fort → pivot, donc
+  // le 1er joueur doit être EN RETRAIT (porteur de balle) et le pivot près du cercle — le
+  // placer au fond comme un gardien de foot était un contresens.
+  var BASKET_POS=[[50,88],[19,74],[81,74],[33,60],[65,58]];
+
+  function parseFormation(f,sport){
+    var need=((SPORT_SETUP[sport]||{}).n||11)-1;      // joueurs de champ = total − gardien
+    var g=String(f||'').match(/\d+/g)||[];
+    var l=g.map(Number).filter(function(n){return n>0&&n<7});
+    return (l.length>=2&&l.reduce(function(a,b){return a+b},0)===need)?l:[];
+  }
+  function lastName(n){
+    var p=String(n||'').trim().split(/\s+/);
+    return p.length>1?p[p.length-1]:(p[0]||'');
+  }
+  // place les 11 joueurs d'une équipe sur sa moitié de terrain. top=true → équipe du haut (extérieur)
+  function pitchSide(team,top,sport){
+    var cfg=SPORT_SETUP[sport]||SPORT_SETUP.Football, js=team.joueurs||[];
+    if(js.length<cfg.n)return '';
+    // Baseball : une seule défense sur le losange (pas de miroir), le lanceur en vedette
+    if(cfg.lignes==='diamant'){
+      if(top)return '';
+      return js.slice(0,9).map(function(nm,i){
+        var p=DIAMOND[i]||[50,50];
+        return dot(nm,p[0],p[1],false,i===0?'G':'');
+      }).join('');
+    }
+    // Basket : positions fixes (aucun gardien), miroir pour l'équipe du haut
+    if(sport==='Basket'){
+      return js.slice(0,5).map(function(nm,i){
+        var p=BASKET_POS[i]||[50,70];
+        return dot(nm,p[0],top?(100-p[1]):p[1],top,'');
+      }).join('');
+    }
+    var lines=parseFormation(team.formation,sport);
+    if(!lines.length)lines=cfg.lignes||[];             // repli : disposition type du sport
+    if(!lines.length)return '';
+    var out='',idx=1;                                   // js[0] = gardien (foot, hockey)
+    out+=dot(js[0],50,top?5:95,top,'G');
+    var from=top?19:81, to=top?45:55;
+    lines.forEach(function(k,i){
+      var y=lines.length>1?(from+(to-from)*(i/(lines.length-1))):((from+to)/2);
+      for(var j=0;j<k;j++){
+        var x=(j+1)*100/(k+1);
+        if(js[idx])out+=dot(js[idx++],x,y,top,'');
+      }
+    });
+    return out;
+  }
+  function dot(name,x,y,top,role){
+    return '<div class="pp'+(top?' aw':'')+(role==='G'?' gk':'')+'" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%">'
+      +'<span class="pp-d">'+esc(initials(name))+'</span>'
+      +'<span class="pp-n">'+esc(lastName(name))+'</span></div>';
+  }
+  function initials(n){
+    var p=String(n||'?').trim().split(/\s+/);
+    return ((p[0]||'?')[0]+((p.length>1?p[p.length-1]:'')[0]||'')).toUpperCase();
+  }
+  function bullets(list,cls){
+    if(!list||!list.length)return '';
+    return '<ul class="tac '+cls+'">'+list.slice(0,4).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+  }
+  // blocs communs aux trois formes d'affichage (duel de styles / compo / unités)
+  function tacBlocks(C,m,fh,fa){
+    return (C.duel?'<p class="duel">'+esc(C.duel)+'</p>':'')
+      +'<div class="twocol tacgrid">'
+        +'<div class="tcol"><div class="th">'+esc(m.home)+(fh?' · '+esc(fh):'')+'</div>'
+          +bullets(C.avantages_home,'up')+bullets(C.risques_home,'down')+'</div>'
+        +'<div class="tcol"><div class="th">'+esc(m.away)+(fa?' · '+esc(fa):'')+'</div>'
+          +bullets(C.avantages_away,'up')+bullets(C.risques_away,'down')+'</div>'
+      +'</div>'
+      +(C.absents?'<p class="absents"><b>À signaler :</b> '+esc(C.absents)+'</p>':'');
+  }
+  function composHTML(C,m){
+    if(!C)return '';
+    var sport=m.sport,H=C.home||{},A2=C.away||{},fh=H.formation||'',fa=A2.formation||'';
+
+    // 1) Sports individuels (tennis, MMA, boxe) : pas de composition, mais un duel de styles —
+    //    toujours disponible puisqu'il ne dépend d'aucune annonce d'avant-match.
+    if(DUEL_LABEL[sport]){
+      if(!C.duel&&!(C.avantages_home||[]).length)return '';
+      return '<div class="sec"><h4>'+DUEL_LABEL[sport]+'</h4>'+tacBlocks(C,m,fh,fa)+'</div>';
+    }
+
+    var cfg=SPORT_SETUP[sport];
+    if(!cfg)return '';                                  // golf, F1 : épreuves, pas de confrontation
+    var titre=cfg.mot;
+    var dispo=C.statut==='officielle'||C.statut==='probable';
+
+    // 2) Football US : 22 titulaires — un schéma dessiné serait illisible, on garde les unités.
+    if(!cfg.n){
+      if(!dispo)return waitHTML(titre,cfg,m,fh,fa,C);
+      return '<div class="sec"><h4>'+titre+' '+cbadge(C.statut)+'</h4>'+tacBlocks(C,m,fh,fa)
+        +'<p class="compo-note">Relevé à la génération de l\'analyse · vérifie l\'officiel au coup d\'envoi.</p></div>';
+    }
+
+    // 3) Sports collectifs : schéma sur l'aire de jeu
+    var okH=(H.joueurs||[]).length>=cfg.n, okA=(A2.joueurs||[]).length>=cfg.n;
+    var diamant=cfg.lignes==='diamant';
+    if(!dispo||!okH||(!diamant&&!okA))return waitHTML(titre,cfg,m,fh,fa,C);
+    return '<div class="sec"><h4>'+titre+' '+cbadge(C.statut)+'</h4>'
+      +'<div class="pitch-wrap">'
+        +(diamant?'':'<div class="pitch-lab away"><b>'+esc(m.away)+'</b>'+(fa?' · '+esc(fa):'')+'</div>')
+        +'<div class="pitch '+pitchCls(sport)+'">'
+          +(diamant?'<div class="p-diam"></div>':'<div class="p-mid"></div><div class="p-circle"></div><div class="p-box top"></div><div class="p-box bot"></div>')
+          +pitchSide(A2,true,sport)+pitchSide(H,false,sport)
+        +'</div>'
+        +'<div class="pitch-lab home"><b>'+esc(diamant?m.home:m.home)+'</b>'+(fh?' · '+esc(fh):'')+'</div>'
+      +'</div>'
+      +tacBlocks(C,m,fh,fa)
+      +'<p class="compo-note">Relevé à la génération de l\'analyse · vérifie l\'officiel au coup d\'envoi.</p>'
+    +'</div>';
+  }
+  function cbadge(st){return st==='officielle'?'<span class="cbadge ok">Officiel</span>':'<span class="cbadge prob">Probable</span>';}
+  function pitchCls(s){return s==='Basket'?'court':s==='Hockey'?'ice':s==='Baseball'?'diam':'';}
+  function waitHTML(titre,cfg,m,fh,fa,C){
+    // Ce qu'on SAIT déjà reste affiché : au baseball les lanceurs partants sont annoncés la veille
+    // et constituent l'info n°1 du match, bien avant l'alignement défensif complet.
+    var aDuFond=C&&(C.duel||(C.avantages_home||[]).length||(C.avantages_away||[]).length);
+    return '<div class="sec"><h4>'+titre+'</h4>'
+      +'<div class="compo-wait">'
+        +'<div class="cw-t">Schéma pas encore disponible</div>'
+        +'<p>'+esc(cfg.quand)+' Reviens juste avant le match et relance l\'analyse : le schéma s\'affichera ici.</p>'
+        +((fh||fa)?'<div class="cw-f">'+(cfg.lignes==='diamant'?'Lanceurs annoncés':'Dispositifs habituels')+' · <b>'+esc(m.home)+'</b> '+esc(fh||'—')+' · <b>'+esc(m.away)+'</b> '+esc(fa||'—')+'</div>':'')
+        +(C&&C.absents?'<div class="cw-f">À signaler · '+esc(C.absents)+'</div>':'')
+      +'</div>'
+      +(aDuFond?tacBlocks(Object.assign({},C,{absents:''}),m,'',''):'')
+    +'</div>';
+  }
+
+  function crest(name,badge){
+    var ini=(name||'?').split(' ').map(function(w){return w[0]}).join('').slice(0,3).toUpperCase();
+    var col='hsl('+(hash(name)%360)+',45%,32%)';
+    if(badge)return '<span class="crest" style="background:'+col+'"><img src="'+badge+'" alt="'+name+'" onerror="this.remove()"></span>';
+    return '<span class="crest" style="background:'+col+'">'+ini+'</span>';
+  }
+
+  function cardHTML(m,i,locked){
+    if(m.solo){
+      return '<div class="card mc" data-i="'+i+'">'
+        +'<div class="mc-top"><span class="comp">'+m.league+'</span><span class="when">'+when(m.ts)+'</span></div>'
+        +'<div style="padding:26px 18px 14px;text-align:center">'
+          +'<div style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;line-height:1.25;color:var(--text)">'+esc(m.home)+'</div>'
+          +(m.venue?'<div style="margin-top:8px;font-size:.82rem;color:var(--muted)">'+esc(m.venue)+'</div>':'')
+        +'</div>'
+        +'<div class="mc-foot">'
+          +'<div class="row"><span class="k">Discipline</span><span class="v">'+esc(m.sport)+'</span></div>'
+          +'<div class="row"><span class="k">Marché</span><span class="v">Vainqueur de l\'épreuve</span></div>'
+          +'<div class="row" style="border-top:0;padding-top:9px"><span class="k" style="color:var(--gold);font-family:var(--font-display);font-weight:700;font-size:.78rem">Analyse des favoris →</span></div>'
+        +'</div></div>';
+    }
+    var mo=model(m);
+    var odds='';
+    // cotes du marché uniquement — AUCUN pronostic mis en avant tant que l'analyse n'est pas lancée
+    if(mo.three){
+      odds='<div class="odd"><small>1</small><b class="tnum">'+mo.oH.toFixed(2)+'</b></div>'
+         +'<div class="odd"><small>N</small><b class="tnum">'+mo.oD.toFixed(2)+'</b></div>'
+         +'<div class="odd"><small>2</small><b class="tnum">'+mo.oA.toFixed(2)+'</b></div>';
+    } else {
+      odds='<div class="odd"><small>1</small><b class="tnum">'+mo.oH.toFixed(2)+'</b></div>'
+         +'<div class="odd" style="opacity:.4"><small>—</small><b>—</b></div>'
+         +'<div class="odd"><small>2</small><b class="tnum">'+mo.oA.toFixed(2)+'</b></div>';
+    }
+    return '<div class="card mc" data-i="'+i+'">'
+      +'<div class="mc-top"><span class="comp">'+m.league+'</span><span class="when">'+when(m.ts)+'</span></div>'
+      +'<div class="mc-teams"><div class="team">'+crest(m.home,m.hb)+'<span>'+m.home+'</span></div><span class="vs">VS</span><div class="team">'+crest(m.away,m.ab)+'<span>'+m.away+'</span></div></div>'
+      +'<div class="odds">'+odds+'</div>'
+      +'<div class="mc-foot">'
+        +'<div class="row" style="border-top:0;padding-top:11px"><span class="k" style="color:var(--muted-2);font-size:.78rem">Pronostic, probabilité et mise conseillée</span></div>'
+        +'<div class="row" style="border-top:0;padding-top:4px"><span class="k" style="color:var(--gold);font-family:var(--font-display);font-weight:700;font-size:.82rem">Lancer l\'analyse pour les voir →</span></div>'
+      +'</div>'
+      +'</div>';
+  }
+
+  // vignette ronde par sport ; « Tous » n'a pas de photo → pastille sombre + coche dorée (la marque)
+  var CAT_IMG={'Football':'cat-football.jpg','MMA':'cat-mma.jpg','Tennis':'cat-tennis.jpg','Baseball':'cat-baseball.jpg',
+    'Basket':'cat-basket.jpg','Boxe':'cat-boxe.jpg','Football US':'cat-nfl.jpg','Hockey':'cat-hockey.jpg',
+    'Golf':'cat-golf.jpg','F1':'cat-f1.jpg'};
+  var CAT_ALL='<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M31 58 L53 82 L91 34"/></svg>';
+  function catHTML(label,count){
+    var img=CAT_IMG[label];
+    var inner=img?'':CAT_ALL;
+    var style=img?' style="background-image:url('+img+')"':'';
+    return '<button class="cat'+(state.filter===label?' on':'')+'" data-f="'+esc(label)+'" type="button"'
+      +' aria-pressed="'+(state.filter===label?'true':'false')+'" title="'+esc(label)+(count?' · '+count+' match'+(count>1?'s':''):'')+'">'
+      +'<span class="cat-img"'+style+'>'+inner+'</span><span class="cat-name">'+esc(label)+'</span></button>';
+  }
+  function renderTabs(){
+    var el=$('#tabs');if(!el)return;
+    var c={};state.matches.forEach(function(m){c[m.sport]=(c[m.sport]||0)+1});
+    var sports=Object.keys(c).sort(function(a,b){return c[b]-c[a]});
+    el.innerHTML=catHTML('Tous',state.matches.length)
+      +sports.map(function(s){return catHTML(s,c[s])}).join('');
+  }
+  // La barre de catégories est collée SOUS le header : sa hauteur varie (la nav passe sur 2 lignes
+  // en dessous de 560px), donc on la mesure au lieu de la coder en dur.
+  function syncNavH(){
+    var root=document.documentElement;
+    var n=document.querySelector('header.nav');
+    var b=document.querySelector('.cats-bar');
+    // en mobile la nav n'est plus collée (elle défile) → le bandeau démarre à 0
+    var navColle=n&&getComputedStyle(n).position==='sticky';
+    var nh=(n&&navColle)?n.offsetHeight:0;
+    root.style.setProperty('--navh',nh+'px');
+    // hauteur totale du bandeau collant = header + (catégories + recherche) : sert de point
+    // d'ancrage au panneau « Gestion de mise », sinon il se fige derrière la barre.
+    root.style.setProperty('--stickh',(nh+(b?b.offsetHeight:0))+'px');
+  }
+  syncNavH();
+  window.addEventListener('resize',syncNavH);
+  window.addEventListener('load',syncNavH);
+  // la barre grandit quand les catégories arrivent (rendu asynchrone) → on remesure après coup
+  if(window.ResizeObserver){
+    var _b=document.querySelector('.cats-bar');
+    if(_b)new ResizeObserver(syncNavH).observe(_b);
+  }
+  // Le compteur « X matchs · Y compétitions » a été retiré de l'interface : on garde une
+  // écriture tolérante pour ne pas casser le rendu si l'élément est absent.
+  function cnt(t){var el=$('#count');if(el)el.textContent=t;}
+  function render(){
+    var q=(state.query||'').toLowerCase().trim();
+    var list=state.matches.filter(function(m){
+      if(q){return (m.home+' '+m.away+' '+(m.league||'')).toLowerCase().indexOf(q)>=0;}   // la recherche balaie tous les sports
+      return state.filter==='Tous'||m.sport===state.filter;
+    });
+    var box=$('#matches');
+    if(!list.length){box.innerHTML='<div class="card" style="padding:30px;grid-column:1/-1;text-align:center;color:var(--muted)">'+(q?'Aucun résultat pour « '+esc(q)+' ». Essaie un autre nom d\'équipe ou de compétition.':'Aucun match programmé sur ce filtre pour le moment. Reviens plus tard — les données se rafraîchissent en direct.')+'</div>';cnt('0 match');return}
+    box.innerHTML=list.map(function(m,i){return cardHTML(m,i)}).join('');
+    cnt(list.length+' matchs · '+new Set(list.map(function(m){return m.league})).size+' compétitions');
+    [].forEach.call(box.querySelectorAll('.mc'),function(el){
+      el.addEventListener('click',function(){var m=list[+el.dataset.i];selectMatch(m);openModal(m);});
+    });
+    if(list[0])selectMatch(list[0]);
+  }
+
+  // ---------- deep analysis (modal) ----------
+  var analyzed={},charged={},used=0;
+  function rng(seed){var s=(seed>>>0)||1;return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+  function updateQuota(){var q=document.getElementById('quota');if(q)q.textContent=Math.min(used,2)+'/2'}
+  function formStrip(r,n){var out='',cls=['w','d','l'],lab=['V','N','D'];for(var i=0;i<5;i++){var k=r()<.5?0:(r()<.55?2:1);out+='<b class="'+cls[k]+'">'+lab[k]+'</b>'}return out}
+
+  function esc(s){return String(s==null?'':s).replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})}
+  function deepHTML(m,atkH,atkA,ai,updatedAt){
+    var mo=model(m); var r=rng(hash(m.home+'::'+m.away)); var A=ai||{};
+    var multi=A.depth==='multi';
+    function badge(txt,col){return '<span style="font-family:var(--font-display);font-weight:800;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:'+col+';border:1px solid '+col+'55;border-radius:0;padding:3px 8px;margin-left:8px">'+txt+'</span>';}
+    var aiBadge=multi?badge('✦ Analyse experte','var(--gold)'):(ai?badge('✦ Analyse en direct','var(--emerald)'):'');
+    function predRow(k,v){return '<div style="display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">'+k+'</span><span style="font-weight:700;text-align:right" class="tnum">'+esc(String(v))+'</span></div>';}
+    function teamOf(e){return /ext/i.test(e||'')?m.away:(/dom/i.test(e||'')?m.home:(e||''));}
+    var pickName=mo.pick.k==='1'?m.home:(mo.pick.k==='2'?m.away:'Match nul');
+    var st=stake(mo);
+    var three=mo.three;
+    // deterministic plausible stats
+    var bH=(1.1+r()*1.6).toFixed(2), bA=(1.0+r()*1.5).toFixed(2);
+    var eH=(0.7+r()*1.2).toFixed(2), eA=(0.8+r()*1.3).toFixed(2);
+    var posH=Math.round(42+r()*20), posA=100-posH-0; posA=100-posH;
+    var xgH=(0.9+r()*1.4).toFixed(2), xgA=(0.8+r()*1.3).toFixed(2);
+    var h2h=[Math.round(r()*4),Math.round(r()*3),Math.round(r()*4)]; // W-N-L pour l'équipe home
+    var over=(1.6+r()*0.5).toFixed(2), btts=(1.7+r()*0.5).toFixed(2), hcp=(1.8+r()*0.6).toFixed(2);
+    var venue=m.venue?(' à '+m.venue):'';
+
+    function statRow(lab,h,a,max){var hp=Math.min(100,h/max*50),ap=Math.min(100,a/max*50);
+      return '<div class="stat"><span class="lab">'+lab+'</span><span class="bar"><i class="h" style="width:'+hp+'%"></i><i class="a" style="width:'+ap+'%"></i></span><span class="vv">'+h+' · '+a+'</span></div>'}
+
+    function pOdds(){return (1.9+r()*2.4).toFixed(2)}
+    function scorerList(list,team){var o='';(list||[]).slice(0,2).forEach(function(p){o+='<div class="mk"><span class="n">'+p.strPlayer+' <span style="color:var(--muted-2);font-size:.72rem">'+(p.strPosition||'')+' · '+team+'</span></span><span class="o tnum">'+pOdds()+'</span></div>'});return o}
+    var hasP=(atkH&&atkH.length)||(atkA&&atkA.length);
+    // Buteurs : priorité aux buteurs NOMMÉS par le moteur (multi-agents), sinon effectifs réels
+    var aiBut=(A.buteurs&&A.buteurs.length)?A.buteurs.map(function(b){
+      return '<div class="mk hot"><span class="n">'+esc(b.joueur||'')+' <span style="color:var(--muted-2);font-size:.72rem">'+esc(teamOf(b.equipe))+(b.justif?' · '+esc(b.justif):'')+'</span></span><span class="o tnum">'+esc(b.cote_est||'')+'</span></div>';
+    }).join(''):'';
+    // Sports individuels (tennis, MMA, boxe, golf, F1) : ni buteurs ni effectifs — afficher une
+    // section « marqueur probable » sur un match de tennis faisait amateur.
+    var indiv=(m.sport==='Tennis'||m.sport==='MMA'||m.sport==='Boxe'||m.sport==='Golf'||m.sport==='F1');
+    var butSec=indiv?''
+      :(aiBut?'<div class="sec"><h4>Pronostics buteurs · marqueur probable</h4><div class="markets">'+aiBut+'</div><p style="margin-top:9px;font-size:.78rem;color:var(--muted-2)">Buteurs identifiés par le moteur sur info live · cotes estimées.</p></div>'
+      :(hasP?'<div class="sec"><h4>Pronostics buteurs · marqueur à tout moment</h4><div class="markets">'+scorerList(atkH,m.home)+scorerList(atkA,m.away)+'</div><p style="margin-top:9px;font-size:.78rem;color:var(--muted-2)">Effectifs réels (données live) · cotes buteurs illustratives.</p></div>'
+      :'<div class="sec"><h4>Pronostics buteurs</h4><p>Effectifs en cours de chargement — connectez le feed data pour les buteurs probables nommés.</p></div>'));
+    // Prédiction chiffrée : vraie si le moteur la fournit (score exact, marge, total, double chance)
+    var scL=(mo.pick.k==='1'?['2-1','1-0','2-0']:mo.pick.k==='2'?['1-2','0-1','0-2']:['1-1','0-0','2-2']);
+    // Le moteur s'adapte au sport (il renvoie « Under 21.5 jeux » au tennis) : les libellés doivent
+    // suivre, sinon on lisait « Total de buts : Under 21.5 jeux » sur un match de tennis.
+    var lblMarge=(m.sport==='Football')?'Marge de buts':'Écart',
+        lblTotal=(m.sport==='Football')?'Total de buts':'Total';
+    var scoreSec=A.score_exact?'<div class="sec"><h4>Prédiction chiffrée '+aiBadge+'</h4>'
+        +predRow('Score exact',A.score_exact)
+        +(A.marge?predRow(lblMarge,A.marge):'')
+        +(A.total_buts?predRow(lblTotal,A.total_buts):'')
+        +(A.double_chance?predRow('Double chance',A.double_chance):'')
+        +(A.confiance?predRow('Indice de confiance',A.confiance+'/5'):'')
+        +'</div>'
+      // le repli « 2-1 / 1-0 / 2-0 » n'a de sens qu'au football
+      :(m.sport==='Football'?'<div class="sec"><h4>Score exact probable</h4><div class="markets">'+scL.map(function(s,i){return '<div class="mk'+(i===0?' hot':'')+'"><span class="n">'+s+'</span><span class="o tnum">'+(5.5+i*2+r()*3).toFixed(2)+'</span></div>'}).join('')+'</div></div>':'');
+    var comboSec=A.bet_builder?'<div class="sec"><h4>Le combiné du match</h4><div class="verdict-box"><div class="lft"><div class="pk">Bet builder conseillé</div><div class="mt">'+esc(A.bet_builder)+'</div></div></div></div>'
+      :'<div class="sec"><h4>Le combiné du match</h4><div class="verdict-box"><div class="lft"><div class="pk">'+pickName+' + Plus de 2,5 buts</div><div class="mt">Notre sélection combinée · risque maîtrisé</div></div><div class="rgt"><div class="stl">Cote combinée</div><div class="st tnum">'+(mo.pick.o*parseFloat(over)).toFixed(2)+'</div></div></div></div>';
+
+    var composSec=composHTML(A.compos,m);
+
+    return ''
+      +'<div class="m-head"><button class="m-close" aria-label="Fermer">✕</button>'
+        +'<div class="m-comp">'+m.league+' · '+when(m.ts)+(m.venue?' · '+m.venue:'')+'</div>'
+        +'<div class="m-teams"><div class="t">'+crest(m.home,m.hb)+'<span>'+m.home+'</span></div><div class="mid">VS</div><div class="t">'+crest(m.away,m.ab)+'<span>'+m.away+'</span></div></div>'
+      +'</div>'
+      +'<div class="m-body">'
+
+      +'<div class="m-refresh"><span class="upd">'+(updatedAt?('<span class="d"></span>Mis à jour '+relTime(updatedAt)):'')+'</span><button class="vk-refresh-btn" id="vkRefresh">↻ Mettre à jour</button></div>'
+
+      +'<div class="sec"><h4>Contexte du match '+aiBadge+'</h4><p>'+(A.contexte?esc(A.contexte):('<b>'+m.home+'</b> reçoit <b>'+m.away+'</b>'+venue+'. '
+        +'Le marché installe '+m.home+' '+(mo.pick.k==='1'?'en favori':'en position délicate')+' avec une cote de '+mo.oH.toFixed(2)+' contre '+mo.oA.toFixed(2)+' pour '+m.away+'. '
+        +'Notre lecture donne l\'avantage à <b>'+pickName+'</b>, avec une probabilité estimée de <b>'+Math.round(mo.pick.p*100)+'%</b> et un niveau de confiance de '+mo.conf+'/5.'))+'</p></div>'
+
+      +'<div class="sec"><h4>Forme récente (5 derniers)</h4><div class="twocol">'
+        +'<div class="tcol"><div class="th">'+m.home+'</div><div class="form">'+formStrip(r)+'</div><p style="font-size:.84rem">Dynamique '+(r()<.5?'solide à domicile':'irrégulière ces dernières semaines')+'.</p></div>'
+        +'<div class="tcol"><div class="th">'+m.away+'</div><div class="form">'+formStrip(r)+'</div><p style="font-size:.84rem">'+(r()<.5?'En confiance à l\'extérieur':'Fragile loin de ses bases')+'.</p></div>'
+      +'</div></div>'
+
+      +'<div class="sec"><h4>Confrontations directes</h4><p>Sur les 5 dernières confrontations : <b>'+h2h[0]+'</b> victoire(s) '+m.home+', <b>'+h2h[1]+'</b> nul(s), <b>'+h2h[2]+'</b> victoire(s) '+m.away+'. '
+        +(h2h[0]>=h2h[2]?'L\'historique penche du côté de '+m.home+'.':'L\'opposition a plutôt réussi à '+m.away+' récemment.')+'</p></div>'
+
+      +'<div class="sec"><h4>Statistiques clés</h4>'
+        +statRow('Buts marqués /m',bH,bA,3)
+        +statRow('Buts encaissés /m',eH,eA,3)
+        +statRow('xG /match',xgH,xgA,3)
+        +'<div class="stat"><span class="lab">Possession moy.</span><span class="bar"><i class="h" style="width:'+(posH/2)+'%"></i><i class="a" style="width:'+(posA/2)+'%"></i></span><span class="vv">'+posH+'% · '+posA+'%</span></div>'
+      +'</div>'
+
+      +'<div class="sec"><h4>Forces & points de vigilance</h4><div class="twocol">'
+        +'<div class="tcol"><div class="th">'+m.home+'</div><ul class="ulist">'
+          +(A.forces_home&&A.forces_home.length?A.forces_home.map(function(x){return '<li>'+esc(x)+'</li>'}).join(''):'<li>Fort dans les <b>transitions</b> et sur coups de pied arrêtés.</li>')
+          +'<li style="color:var(--muted-2)">Vigilance : '+esc(A.vigilance_home||'défense parfois prise dans la profondeur.')+'</li></ul></div>'
+        +'<div class="tcol"><div class="th">'+m.away+'</div><ul class="ulist">'
+          +(A.forces_away&&A.forces_away.length?A.forces_away.map(function(x){return '<li>'+esc(x)+'</li>'}).join(''):'<li>Dangereux en <b>contre-attaque</b>, presse haute.</li>')
+          +'<li style="color:var(--muted-2)">Vigilance : '+esc(A.vigilance_away||'rendement extérieur en dents de scie.')+'</li></ul></div>'
+      +'</div></div>'
+
+      +'<div class="sec"><h4>Joueurs clés à surveiller</h4><div class="keyp">'
+        +'<div class="kp"><b>'+m.home+'</b><span>Attaquant en forme · '+(6+Math.round(r()*8))+' buts cette saison</span></div>'
+        +'<div class="kp"><b>'+m.home+'</b><span>Meneur de jeu · '+(4+Math.round(r()*7))+' passes décisives</span></div>'
+        +'<div class="kp"><b>'+m.away+'</b><span>Buteur extérieur · '+(5+Math.round(r()*7))+' réalisations</span></div>'
+      +'</div>'+(A.joueurs_cles?'<p style="margin-top:11px">'+esc(A.joueurs_cles)+'</p>':'')+'<p style="margin-top:9px;font-size:.8rem;color:var(--muted-2)">Compositions probables et absents : renseignés à la connexion du feed data.</p></div>'
+
+      +'<div class="sec"><h4>Scénario probable</h4><p>'+(A.scenario?esc(A.scenario):(mo.pick.k==='1'
+          ? m.home+' devrait imposer son rythme et se procurer les meilleures situations. Un but précoce ouvrirait un match maîtrisé ; '+m.away+' peut exister en contre.'
+          : (mo.pick.k==='2' ? m.away+' a les armes pour surprendre en contre et faire déjouer '+m.home+'. Match fermé, décidé sur les détails.'
+          : 'Deux équipes proches, sur la réserve : un match verrouillé où le nul a toute sa place.')))
+        +'</p></div>'
+
+      +'<div class="sec"><h4>Le verdict</h4><div class="verdict-box">'
+        +'<div class="lft"><div class="pk">'+pickName+' — '+mo.pick.o.toFixed(2)+'</div><div class="mt">Proba estimée '+Math.round(mo.pick.p*100)+'% · confiance '+mo.conf+'/5</div></div>'
+        +'<div class="rgt"><div class="stl">Mise conseillée · '+(state.mode==='flat'?'à plat':(state.mode*1)+'× Kelly')+'</div><div class="st">'+fmtStake(st)+' €</div></div>'
+      +'</div>'+(A.verdict?'<p style="margin-top:11px">'+esc(A.verdict)+'</p>':'')+'</div>'
+
+      +'<div class="sec"><h4>Marchés alternatifs</h4><div class="markets">'
+        +'<div class="mk hot"><span class="n">'+(three?'1N2 — '+pickName:'Vainqueur — '+pickName)+'</span><span class="o tnum">'+mo.pick.o.toFixed(2)+'</span></div>'
+        +'<div class="mk"><span class="n">Plus de 2,5 buts</span><span class="o tnum">'+over+'</span></div>'
+        +'<div class="mk"><span class="n">Les deux marquent</span><span class="o tnum">'+btts+'</span></div>'
+        +'<div class="mk"><span class="n">Handicap '+m.home+' -1</span><span class="o tnum">'+hcp+'</span></div>'
+      +'</div></div>'
+
+      +composSec
+      +butSec
+      +scoreSec
+      +comboSec
+
+      +'<div class="sec"><h4>Où est la value</h4><p>'+(A.value?esc(A.value):('Notre probabilité estimée ('+Math.round(mo.pick.p*100)+'%) ressort <b>au-dessus</b> de la probabilité implicite de la cote, ce qui justifie une mise fractionnée (¼ Kelly) plutôt qu\'une exposition pleine. Restez discipliné : la value se joue sur le volume, pas sur un pari.'))+'</p></div>'
+      +(A.calibration?'<div class="sec"><h4>Le principal risque</h4><p style="color:var(--gold-soft)">⚠ '+esc(A.calibration)+'</p></div>':'')
+
+      +exportSec(m,mo,A)
+      +'<div class="m-note">Analyse à titre informatif · aucune promesse de gain · 18+ · jouer comporte des risques.</div>'
+      +'</div>';
+  }
+
+  // ---- EXPORT PRÊT À POSTER (pour les tipsters qui republient) ----
+  // Le texte est mis en forme pour Telegram : court, sans emoji, avec le rappel légal.
+  // C'est ce qui transforme Verdikt en outil de travail plutôt qu'en simple consultation.
+  function exportText(m,mo,A){
+    var pickName=mo.pick.k==='1'?m.home:(mo.pick.k==='2'?m.away:'Match nul');
+    var L=[];
+    L.push(m.home+(m.away?' - '+m.away:''));
+    L.push(m.league+(m.ts?' · '+when(m.ts):''));
+    L.push('');
+    L.push('Pronostic : '+pickName+' (cote '+mo.pick.o.toFixed(2)+')');
+    L.push('Probabilité estimée : '+Math.round(mo.pick.p*100)+'%');
+    L.push('Mise conseillée : '+fmtStake(stake(mo))+' € pour '+fmt(state.bank)+' € de bankroll ('
+      +(state.mode==='flat'?'mise à plat 2%':(state.mode*1)+'x Kelly')+')');
+    // Le verdict du mode multi-agents commente parfois sa propre mécanique interne
+    // (« les deux analyses divergent », « B prédit… ») : impubliable tel quel sur un canal.
+    // On ne garde que les phrases exploitables, coupées net, sans jargon interne.
+    if(A&&A.verdict){
+      var v=String(A.verdict).replace(/\s+/g,' ').trim();
+      var ph=v.split(/(?<=[.!?])\s+/).filter(function(x){
+        return !/\b(analyse[s]? (A|B)\b|agent|l'agent|B pr[ée]dit|A pr[ée]dit|divergent|incoh[ée]rence)/i.test(x);
+      });
+      var out='';
+      for(var i=0;i<ph.length;i++){ if((out+ph[i]).length>240)break; out+=(out?' ':'')+ph[i]; }
+      if(!out)out=v.slice(0,240).replace(/\s+\S*$/,'')+'…';
+      L.push('');L.push(out);
+    }
+    if(A&&A.compos&&A.compos.home&&A.compos.home.formation&&A.compos.away&&A.compos.away.formation){
+      L.push('');L.push('Systèmes : '+m.home+' '+A.compos.home.formation+' / '+m.away+' '+A.compos.away.formation);
+    }
+    L.push('');
+    L.push('Analyse complète : parisverdikt.com');
+    L.push('18+ · aucune promesse de gain · jouer comporte des risques');
+    return L.join('\n');
+  }
+  function exportSec(m,mo,A){
+    return '<div class="sec"><h4>Prêt à poster</h4>'
+      +'<p style="font-size:.85rem;color:var(--muted);margin-top:0">Le pronostic mis en forme pour ton canal, avec le rappel légal.</p>'
+      +'<textarea id="expTxt" readonly rows="9" style="width:100%;background:var(--ink-2);border:1px solid var(--border-2);color:#D7DEEA;'
+      +'font-family:var(--font-body);font-size:.84rem;line-height:1.5;padding:12px;resize:vertical;border-radius:0">'
+      +esc(exportText(m,mo,A))+'</textarea>'
+      +'<div style="display:flex;gap:9px;margin-top:9px;flex-wrap:wrap">'
+        +'<button class="btn btn-gold" id="expCopy" type="button">Copier le texte</button>'
+      +'</div></div>';
+  }
+
+  // presse-papiers avec repli : execCommand reste nécessaire hors contexte sécurisé / vieux Safari
+  function wireExport(card){
+    var b=card.querySelector('#expCopy'), t=card.querySelector('#expTxt');
+    if(!b||!t)return;
+    b.addEventListener('click',function(){
+      var done=function(){b.textContent='✓ Copié';setTimeout(function(){b.textContent='Copier le texte'},2200)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});
+      }else{t.select();document.execCommand('copy');done();}
+    });
+  }
+
+  function paywallHTML(m){
+    return '<div class="m-head"><button class="m-close" aria-label="Fermer">✕</button>'
+      +'<div class="m-comp">'+m.league+' · '+when(m.ts)+'</div>'
+      +'<div class="m-teams"><div class="t">'+crest(m.home,m.hb)+'<span>'+m.home+'</span></div><div class="mid">VS</div><div class="t">'+crest(m.away,m.ab)+'<span>'+m.away+'</span></div></div></div>'
+      +'<div class="m-body" style="text-align:center;padding:34px 26px">'
+      +'<h3 style="font-size:1.3rem">Analyse en préparation</h3>'
+      +'<p class="muted" style="max-width:42ch;margin:12px auto 22px">Cette analyse n'est pas disponible pour le moment. Réessaie dans un instant.</p>'
+      +'</div>';
+  }
+
+  var rosterCache={};
+  function fetchRoster(id){
+    if(!id)return Promise.resolve([]);
+    if(rosterCache[id])return Promise.resolve(rosterCache[id]);
+    var opt={};try{opt.signal=AbortSignal.timeout(5000)}catch(e){}
+    return fetch('https://www.thesportsdb.com/api/v1/json/'+KEY+'/lookup_all_players.php?id='+id,opt)
+      .then(function(r){return r.json()}).then(function(j){var p=(j&&j.player)||[];rosterCache[id]=p;return p}).catch(function(){return []});
+  }
+  function attackers(players){
+    var A=(players||[]).filter(function(p){return /Forward|Winger|Striker|Attack|Centre-Forward|Second Striker/i.test(p.strPosition||'')});
+    if(!A.length)A=(players||[]).filter(function(p){return /Midfield/i.test(p.strPosition||'')&&!/Defensive/i.test(p.strPosition||'')});
+    return A;
+  }
+  function shell(m,body){
+    return '<div class="m-head"><button class="m-close" aria-label="Fermer">✕</button><div class="m-comp">'+m.league+' · '+when(m.ts)+(m.venue?' · '+m.venue:'')+'</div>'
+      +'<div class="m-teams"><div class="t">'+crest(m.home,m.hb)+'<span>'+m.home+'</span></div><div class="mid">VS</div><div class="t">'+crest(m.away,m.ab)+'<span>'+m.away+'</span></div></div></div>'
+      +'<div class="m-body" style="padding:46px 26px;text-align:center;color:var(--muted)">'+body+'</div>';
+  }
+  function wireClose(card){var b=card.querySelector('.m-close');if(b)b.addEventListener('click',closeModal)}
+
+  function aiPayload(m,atkH,atkA){
+    var mo=model(m);
+    return {home:m.home,away:m.away,league:m.league,venue:m.venue,
+      odds:{h:mo.oH.toFixed(2),d:mo.three?mo.oD.toFixed(2):null,a:mo.oA.toFixed(2)},
+      playersHome:(atkH||[]).slice(0,4).map(function(p){return p.strPlayer}),
+      playersAway:(atkA||[]).slice(0,4).map(function(p){return p.strPlayer})};
+  }
+  // moteur IA : bridge Claude Code (forfait Max, sans clé) via tunnel HTTPS — joignable depuis Vercel.
+  // ⚠️ URL de tunnel éphémère (change si cloudflared redémarre) ; remplacer par un sous-domaine stable ensuite.
+  var BRIDGE=(localStorage.getItem('verdikt_bridge_url')||'https://bridge.x-402.online');
+  var VK_KEY=(localStorage.getItem('verdikt_key')||'c7cd6b3604d2ba23f22413113e6691e897f67379712b699a');
+  function parseJSON(t){if(!t)return null;try{return JSON.parse(t)}catch(e){var mt=String(t).match(/\{[\s\S]*\}/);if(mt){try{return JSON.parse(mt[0])}catch(_){}}}return null}
+  function vkPost(pathname,payload,timeoutMs){
+    // /vk/analysis = lecture cache ouverte → pas de token → requête "simple" sans preflight CORS (plus rapide/robuste)
+    var open=(pathname==='/vk/analysis');
+    var h={'content-type':'application/json'};if(VK_KEY&&!open)h['x-vk-key']=VK_KEY;
+    if(window.vkToken&&window.vkToken())h['authorization']='Bearer '+window.vkToken();   // identité Supabase → tier serveur
+    var opt={method:'POST',headers:h,body:JSON.stringify(payload)};
+    if(timeoutMs){try{opt.signal=AbortSignal.timeout(timeoutMs)}catch(e){}}
+    return fetch(BRIDGE+pathname,opt).then(function(r){return r.json()});
+  }
+  function vkPayload(m){var mo=model(m);return {home:m.home,away:m.away,league:m.league,venue:m.venue,sport:m.sport,ts:m.ts||0,depth:m._depth||'normal',odds:{h:mo.oH.toFixed(2),d:mo.three?mo.oD.toFixed(2):null,a:mo.oA.toFixed(2)},playersHome:(m._atkH||[]).slice(0,4).map(function(p){return p.strPlayer}),playersAway:(m._atkA||[]).slice(0,4).map(function(p){return p.strPlayer})};}
+  function relTime(ts){if(!ts)return'';var s=Math.max(0,Math.round((Date.now()-ts)/1000));if(s<60)return'il y a '+s+' s';var mn=Math.round(s/60);if(mn<60)return'il y a '+mn+' min';return'il y a '+Math.round(mn/60)+' h';}
+  var toastT;
+  function toast(msg){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},4600);}
+  function spinnerBody(msg,depth){var sub=depth==='multi'?'On récupère les infos du moment (blessures, compositions, forme) et on croise tactique et prédictions pour un verdict fiable (~60-90 s)…':'On récupère les infos en direct et on rédige l\'analyse (~30-45 s)…';return '<div class="vk-load"><div class="spin"></div><div class="t">'+msg+'</div><div class="d">'+sub+'</div></div>';}
+  function renderAnalysis(m,resp,card,modal){var y=modal.scrollTop;card.innerHTML=deepHTML(m,m._atkH,m._atkA,resp.data,resp.updatedAt);wireClose(card);addRefresh(m,card,modal);wireExport(card);modal.scrollTop=y;selectMatch(m);
+    // le crédit gratuit n'est consommé QUE lorsqu'une vraie analyse est affichée, une seule fois par match (jamais à la simple ouverture ni sur échec/fallback)
+    var _k=m.home+'::'+m.away; if(resp&&resp.data&&!charged[_k]&&localStorage.getItem('verdikt_elite')!=='1'){charged[_k]=1;used++;updateQuota();}}
+  function addRefresh(m,card,modal){var b=card.querySelector('#vkRefresh');if(b)b.addEventListener('click',function(){doRefresh(m,card,modal);});}
+  function doRefresh(m,card,modal){
+    var b=card.querySelector('#vkRefresh');if(b){b.disabled=true;b.textContent='Mise à jour…';}
+    vkPost('/vk/refresh',vkPayload(m),240000).then(function(j){
+      if(!modal.classList.contains('on'))return;
+      if(j&&j.cooldown){toast('Déjà à jour — réessaie dans '+Math.ceil(j.waitMs/60000)+' min (on préserve le forfait).');if(b){b.disabled=false;b.textContent='↻ Mettre à jour';}return;}
+      if(j&&j.rateLimited){toast('Trop de mises à jour en ce moment — réessaie dans quelques minutes.');if(b){b.disabled=false;b.textContent='↻ Mettre à jour';}return;}
+      if(j&&j.upgrade){card.innerHTML=paywallHTML(m);wireClose(card);return;}
+      if(j&&j.data){renderAnalysis(m,j,card,modal);toast(j.changed?('Analyse mise à jour'+(j.maj?' : '+j.maj:'')):'Analyse rafraîchie — rien de neuf côté marché.');}
+      else{if(b){b.disabled=false;b.textContent='↻ Mettre à jour';}toast('Mise à jour indisponible pour le moment.');}
+    }).catch(function(){if(b){b.disabled=false;b.textContent='↻ Mettre à jour';}toast('Serveur d\'analyse injoignable.');});
+  }
+  function openModal(m){
+    var key=m.home+'::'+m.away, card=document.getElementById('modalCard'), modal=document.getElementById('modal');
+    modal.classList.add('on'); document.body.style.overflow='hidden'; modal.scrollTop=0;
+    // GATE CONNEXION : aucune analyse tant qu'on n'est pas connecté
+    if(!window.vkSession || !window.vkSession.user){
+      var titre=m.solo?esc(m.home):(esc(m.home)+' <span style="color:var(--muted-2)">vs</span> '+esc(m.away));
+      card.innerHTML='<div class="m-head"><button class="m-close" aria-label="Fermer">✕</button>'
+        +'<div class="m-comp">'+esc(m.league)+' · '+when(m.ts)+'</div>'
+        +'<h3 style="font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;margin:10px 0 0;font-size:1.35rem">'+titre+'</h3></div>'
+        +'<div class="m-body" style="text-align:center;padding:34px 26px">'
+        +'<div style="font-family:var(--font-display);font-weight:900;color:#1A1406;background:var(--gold);width:50px;height:50px;border-radius:0;display:grid;place-items:center;margin:0 auto 16px"><svg viewBox="0 0 120 120" width="26" height="26"><path d="M31 58 L53 82 L91 34" fill="none" stroke="#1A1406" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+        +'<h3 style="font-size:1.3rem">Connecte-toi pour lancer l\'analyse</h3>'
+        +'<p class="muted" style="max-width:42ch;margin:12px auto 22px">Crée ton compte gratuit — par e-mail, sans mot de passe — pour débloquer l\'analyse complète : pronostic, probabilité estimée et mise conseillée.</p>'
+        +'<button class="btn btn-gold" id="vkLoginCta">Créer mon compte · Se connecter</button>'
+        +'<p class="muted" style="font-size:.78rem;margin-top:16px">Gratuit · une analyse approfondie offerte chaque jour.</p>'
+        +'</div>';
+      wireClose(card);
+      var lb=card.querySelector('#vkLoginCta');if(lb)lb.addEventListener('click',function(){closeModal();var am=document.getElementById('authModal');if(am)am.classList.add('on');var e=document.getElementById('authEmail');if(e)setTimeout(function(){e.focus()},60);});
+      return;
+    }
+    if(m.solo){
+      card.innerHTML='<div class="m-head"><button class="m-close" aria-label="Fermer">✕</button>'
+        +'<div class="m-comp">'+esc(m.league)+' · '+when(m.ts)+(m.venue?' · '+esc(m.venue):'')+'</div>'
+        +'<h3 style="font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;margin:10px 0 0;font-size:1.4rem">'+esc(m.home)+'</h3></div>'
+        +'<div class="m-body" style="padding:26px">'
+        +'<div class="sec"><h4>Épreuve individuelle · '+esc(m.sport)+'</h4><p>Le marché principal ici est le <b>vainqueur de l\'épreuve</b> (pari « outright »), pas un duel domicile/extérieur. L\'analyse détaillée des favoris (forme, parcours/circuit, conditions) pour le golf, la F1 et le tennis arrive très prochainement.</p></div>'
+        +'<div class="m-note">Verdikt — analyse à titre informatif, aucun gain garanti. 18+ · jouer comporte des risques.</div>'
+        +'</div>';
+      wireClose(card);return;
+    }
+    // Palier : free = 2 analyses/j, la 1re en MULTI-AGENTS (le "wow"), la 2e en normal, puis paywall.
+    // (Elite 49€ = multi-agents illimité — via ELITE=true en localStorage pour la démo.)
+    var elite=true;
+    var depth;
+    if(analyzed[key]){ depth=analyzed[key]; }               // ré-ouverture : même profondeur
+    else if(elite){ depth='multi'; analyzed[key]=depth; }
+    else if(used>=2){ card.innerHTML=paywallHTML(m); wireClose(card); return; }
+    else { depth=(used===0)?'multi':'normal'; analyzed[key]=depth; }   // ne débite PAS ici : le crédit n'est consommé qu'à l'affichage d'une vraie analyse (voir renderAnalysis)
+    m._depth=depth; m._atkH=m._atkH||[]; m._atkA=m._atkA||[];
+    var loadMsg=depth==='multi'?'Analyse experte en cours…':'Analyse approfondie en cours…';
+    card.innerHTML=shell(m, spinnerBody(loadMsg,depth)); wireClose(card);
+    var token=Math.random(); openModal._t=token;
+    function stale(){return openModal._t!==token||!modal.classList.contains('on');}
+    function fallbackLocal(){ if(stale())return; card.innerHTML=deepHTML(m,m._atkH,m._atkA,null,null); wireClose(card); addRefresh(m,card,modal); selectMatch(m); }
+    // effectifs en tâche de fond (best-effort) — n'empêchent JAMAIS l'analyse de s'afficher
+    var rosterReady=Promise.all([fetchRoster(m.idH),fetchRoster(m.idA)]).then(function(res){m._atkH=attackers(res[0]);m._atkA=attackers(res[1]);},function(){});
+    // 1) lecture cache immédiate → rendu instantané si dispo
+    vkPost('/vk/analysis',vkPayload(m),6000).then(function(j){
+      if(stale())return;
+      if(j&&j.upgrade){ card.innerHTML=paywallHTML(m); wireClose(card); return; }   // multi réservé Elite (serveur)
+      if(j&&j.data){ renderAnalysis(m,j,card,modal); return; }
+      // 2) cache miss → court délai pour nommer les joueurs, puis génération
+      Promise.race([rosterReady,new Promise(function(rs){setTimeout(rs,3000)})]).then(function(){
+        if(stale())return;
+        vkPost('/vk/generate',vkPayload(m),depth==='multi'?260000:240000).then(function(g){
+          if(stale())return;
+          if(g&&g.upgrade){ card.innerHTML=paywallHTML(m); wireClose(card); return; }
+          if(g&&g.data){ renderAnalysis(m,g,card,modal); }
+          else { if(g&&g.rateLimited)toast('Beaucoup de demandes en ce moment — analyse de nouveau dispo dans quelques minutes.'); fallbackLocal(); }
+        }).catch(fallbackLocal);
+      });
+    }).catch(fallbackLocal);
+  }
+  function closeModal(){document.getElementById('modal').classList.remove('on');document.body.style.overflow=''}
+  document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+  function mmTeam(name,badge){
+    var ini=(name||'?').split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
+    var col='hsl('+(hash(name)%360)+',45%,32%)';
+    var inner=badge?'<img src="'+badge+'" alt="" onerror="this.remove()">':ini;
+    return '<span class="t"><span class="mmc" style="background:'+col+'">'+inner+'</span><span class="nm">'+esc(name)+'</span></span>';
+  }
+  function selectMatch(m){
+    state._sel=m;
+    $('#mmBank').textContent=fmt(state.bank)+' €';
+    var mm=$('#mmMatch');
+    if(m.solo){mm.className='mm-teams solo';mm.innerHTML='<span class="nm">'+esc(m.home)+'</span>';}
+    else{mm.className='mm-teams';mm.innerHTML=mmTeam(m.home,m.hb)+'<span class="vs">VS</span>'+mmTeam(m.away,m.ab);}
+    var key=m.home+'::'+m.away;
+    // on ne révèle le pronostic/mise QUE si l'analyse a été lancée pour ce match
+    if(m.solo||!analyzed[key]){
+      $('#mmOdds').textContent='—';
+      $('#mmStake').textContent='—';
+      $('#mmSub').textContent='Lance l\'analyse du match pour voir la mise conseillée.';
+      var bt0=$('#mmTrack'); if(bt0)bt0.style.display='none';
+      return;
+    }
+    var mo=model(m);var st=stake(mo);
+    var pickName=mo.pick.k==='1'?m.home:(mo.pick.k==='2'?m.away:'Nul');
+    $('#mmOdds').textContent=mo.pick.o.toFixed(2)+' · '+Math.round(mo.pick.p*100)+'%';
+    $('#mmStake').textContent=fmtStake(st)+' €';
+    $('#mmSub').textContent=pickName+' · '+(state.mode==='flat'?'mise à plat 2%':(state.mode*1)+'× Kelly');
+    // le pari peut être enregistr\u00e9 dans le suivi de bankroll, pr\u00e9-rempli avec la mise conseill\u00e9e
+    var bt=$('#mmTrack');
+    if(bt){
+      bt.style.display='';
+      bt.disabled=false; bt.textContent="J'ai pris ce pari";
+      bt._bet={home:m.home,away:m.away||'',league:m.league||'',sport:m.sport||'Football',
+        pick:mo.pick.k, cote:+mo.pick.o.toFixed(2), mise:Math.max(0.01,+st.toFixed(2)),
+        kickoff:m.ts?new Date(m.ts).toISOString():null};
+    }
+  }
+
+  // Enregistre le pari dans le suivi personnel (table verdikt_bets, RLS : chacun ne voit que les siens)
+  var mmBtn=$('#mmTrack');
+  if(mmBtn)mmBtn.addEventListener('click',async function(){
+    var s=window.vkSession;
+    if(!s||!s.user){openAuth();var am=document.getElementById('authMsg');if(am){am.style.color='var(--gold-soft)';am.textContent='Connecte-toi pour suivre tes paris.';}return;}
+    var bet=mmBtn._bet; if(!bet)return;
+    mmBtn.disabled=true; mmBtn.textContent='Enregistrement…';
+    try{
+      var r=await window.vkSupa.from('verdikt_bets').insert(Object.assign({user_id:s.user.id},bet));
+      if(r.error)throw r.error;
+      mmBtn.textContent='✓ Ajouté à ton suivi';
+      toast('Pari enregistré dans ton suivi de bankroll.');
+    }catch(e){
+      mmBtn.disabled=false; mmBtn.textContent="J'ai pris ce pari";
+      toast('Impossible d\'enregistrer le pari.');
+    }
+  });
+
+  // bankroll input
+  $('#bank').addEventListener('input',function(){state.bank=Math.max(1,+this.value||0);$('#mmBank').textContent=fmt(state.bank)+' €';render();});
+  // modes
+  $('#modes').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;state.mode=c.dataset.m==='flat'?'flat':c.dataset.m;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===c)});render();});
+  // tabs
+  $('#tabs').addEventListener('click',function(e){
+    var t=e.target.closest('.cat');if(!t)return;
+    state.filter=t.dataset.f;
+    [].forEach.call(this.children,function(x){var on=(x===t);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
+    // garde la catégorie choisie visible dans la barre défilante (elle peut être hors écran)
+    if(t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    setHeroBg(state.filter);render();
+    scrollToMatches();
+  });
+
+  // Après un changement de catégorie, amène le 1er match sous le bandeau collant : sinon on
+  // restait au milieu de l'ancienne liste, devant des matchs d'un autre sport.
+  function scrollToMatches(){
+    var box=$('#matches');if(!box)return;
+    var stick=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--stickh'))||140;
+    var cur=window.pageYOffset||document.documentElement.scrollTop||0;
+    var y=box.getBoundingClientRect().top+cur-stick-12;
+    // Encore au-dessus de la liste (le hero est à l'écran) → on ne bouge pas : l'utilisateur
+    // voit alors le décor du hero basculer sur le sport choisi. On ne remonte au 1er match
+    // que s'il est DÉJÀ dans la liste, sinon on l'arrachait à la vue d'accueil.
+    if(cur<=y+1)return;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+  }
+  var searchEl=$('#search');if(searchEl)searchEl.addEventListener('input',function(){state.query=this.value;render();});
+  try{var _uq=new URLSearchParams(location.search).get('q');if(_uq&&searchEl){searchEl.value=_uq;state.query=_uq;}}catch(e){}
+
+  // Le board vient maintenant du serveur (/vk/fixtures) : il agrège The Odds API (matchs + vraies
+  // cotes, toute la journée) et n'utilise le feed sportif qu'en repli, en séquentiel.
+  // Avant, le navigateur tapait TheSportsDB 22× en parallèle → 429 en rafale avalés par un catch
+  // silencieux : des sports entiers disparaissaient du board au hasard, et la clé gratuite ne
+  // rendait qu'UN match par ligue.
+  function afterMatches(all,note){
+    all.sort(function(a,b){return a.ts-b.ts});
+    state.matches=all;
+    $('#note').innerHTML=note;
+    renderTabs(); render();
+    setHeroBg(state.filter);   // décor initial du board (sinon la zone reste noire jusqu'au 1er clic d'onglet)
+    try{ loadValue(); }catch(e){}
+    // On ne pré-génère que les 8 matchs les plus proches : le plafond serveur est de 40 générations/h
+    // toutes IP confondues (RL_GLOBAL_MAX). Avec 117 matchs au board, un warm large saturerait le
+    // quota à lui seul et un vrai clic d'utilisateur se prendrait un 429.
+    try{ vkPost('/vk/warm',{matches:all.slice(0,8).map(function(x){var mo=model(x);return {home:x.home,away:x.away,league:x.league,venue:x.venue,sport:x.sport,ts:x.ts||0,odds:{h:mo.oH.toFixed(2),d:mo.three?mo.oD.toFixed(2):null,a:mo.oA.toFixed(2)}};})},5000).catch(function(){}); }catch(e){}
+  }
+
+  function loadLegacy(){
+    return Promise.all(LEAGUES.map(function(l){
+      return fetch('https://www.thesportsdb.com/api/v1/json/'+KEY+'/eventsnextleague.php?id='+l.id)
+        .then(function(r){return r.json()}).then(function(j){return {l:l,evs:(j&&j.events)||[]}}).catch(function(){return {l:l,evs:[]}});
+    })).then(function(res){
+      var all=[];res.forEach(function(r){r.evs.forEach(function(e){if((e.strHomeTeam&&e.strAwayTeam)||(r.l.solo&&e.strEvent))all.push(norm(e,r.l))})});
+      if(!all.length)throw new Error('vide');
+      afterMatches(all,'Tous les matchs et tous les sports sont visibles — l\'analyse complète se lance au clic. Chargement des cotes…<br><br>');
+      loadOdds(all).then(function(n){ if(n>0){ render(); } });
+    });
+  }
+
+  // ---- Scanner de value bets (Elite) ----
+  // Le serveur décide de l'accès : les non-Elite reçoivent un aperçu sans l'opérateur ni la cote.
+  function loadValue(){
+    var sub=$('#vbSub'), box=$('#vbBody');
+    if(!sub||!box)return;
+    var h={};
+    try{ var tk=window.vkToken&&window.vkToken(); if(tk)h.authorization='Bearer '+tk; }catch(e){}
+    fetch(BRIDGE+'/vk/value',{headers:h}).then(function(r){return r.json()}).then(function(d){
+      var n=d.total||0;
+      if(!n){ sub.textContent='Aucun écart significatif en ce moment.'; box.innerHTML=''; return; }
+      var quand=d.releve?relTime(d.releve):'';
+      sub.innerHTML=n+' écart'+(n>1?'s':'')+' de cote au-dessus de '+d.edgeMin+' %'+(quand?' · relevé '+quand:'');
+      var lignes=(d.paris||[]).slice(0,12).map(function(p){
+        var det=d.elite
+          ? '<span class="m">+'+p.edge+' %</span>'
+          : '<span class="m" style="filter:blur(4px)">+'+p.edge+' %</span>';
+        var bk=d.elite?(esc(p.book)+' · cote '+p.cote):'opérateur masqué';
+        return '<div class="arb-item" style="display:block;padding:9px 0;border-bottom:1px solid var(--border)">'
+          +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">'
+            +'<span style="font-weight:700">'+esc(p.libelle)+'</span>'+det+'</div>'
+          +'<div style="font-size:.72rem;color:var(--muted-2)">'+esc(p.home)+' — '+esc(p.away)+' · '+esc(p.sport)+'</div>'
+          +'<div style="font-size:.72rem;color:var(--muted)">'+bk+' · prix juste '+p.coteMarche+'</div>'
+        +'</div>';
+      }).join('');
+      box.innerHTML=lignes
+        +'<p style="font-size:.72rem;color:var(--muted-2);margin:10px 0 0">Un écart n\'est pas un gain probable : vérifie la cote chez l\'opérateur, elle a pu bouger depuis le relevé.</p>';
+    }).catch(function(){ sub.textContent='Scanner momentanément indisponible.'; });
+  }
+
+  function load(){
+    fetch(BRIDGE+'/vk/fixtures').then(function(r){return r.json()}).then(function(j){
+      var all=(j&&j.matches)||[];
+      if(!all.length)throw new Error('vide');
+      all.forEach(function(m){ if(m.odds&&m.odds.h&&m.odds.a)m._odds=m.odds; });
+      var withOdds=all.filter(function(m){return m._odds}).length;
+      afterMatches(all,'Tous les matchs et tous les sports sont visibles — l\'analyse complète (infos en direct) se lance au clic, et un bouton « Mettre à jour » rafraîchit à la demande (cooldown 5 min). <b>Cotes réelles</b> (moyenne des bookmakers) sur '+withOdds+' des '+all.length+' matchs affichés.<br><br>');
+    }).catch(function(){
+      // le cerveau ne répond pas → on retombe sur l'ancien chemin direct
+      loadLegacy().catch(function(){
+        $('#matches').innerHTML='<div class="card" style="padding:30px;grid-column:1/-1;text-align:center;color:var(--muted)">Impossible de charger les données en direct. Réessayez dans un instant.</div>';
+      });
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>

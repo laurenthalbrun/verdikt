@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verdikt — Mon suivi de bankroll</title>
+<meta name="description" content="Suivez vos paris, votre bankroll et votre rendement réel. Enregistrez chaque pari en un clic depuis l'analyse, Verdikt calcule le reste.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="verdikt-logo.png">
+<link rel="canonical" href="https://parisverdikt.com/bankroll.html">
+<meta name="robots" content="noindex,follow">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{
+    --ink:#0A0E17;--ink-2:#0D1220;--surface:#141A26;--surface-2:#182031;
+    --border:#232B3A;--border-2:#2E3850;--gold:#E9B24A;--gold-soft:#F0C878;
+    --emerald:#1FBF75;--red:#E5484D;--text:#F2F5FA;--muted:#9AA6B8;--muted-2:#6B7688;
+    --font-display:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:940px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-in{display:flex;align-items:center;gap:16px;height:60px;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .brand{font-family:var(--font-display);font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:.5em}
+  .brand .mark{width:26px;height:26px;background:#0D1220;border:1px solid var(--border-2);display:grid;place-items:center}
+  .brand .mark svg{width:16px;height:16px;display:block}
+  .brand b{color:var(--gold)}
+  .nav-in .back{margin-left:auto;font-family:var(--font-display);font-weight:700;font-size:.85rem;color:var(--muted)}
+  .nav-in .back:hover{color:var(--gold)}
+  .hero{padding:44px 0 8px}
+  .hero .eyebrow{font-family:var(--font-display);font-weight:800;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;font-size:2rem;margin:12px 0 6px}
+  .hero p{color:var(--muted);margin:0}
+  .tnum{font-variant-numeric:tabular-nums}
+  .pos{color:var(--emerald)}.neg{color:var(--red)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 6px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .st{background:linear-gradient(180deg,var(--surface),var(--ink-2));border:1px solid var(--border);padding:15px}
+  .st .k{font-family:var(--font-display);font-weight:800;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+  .st .v{font-family:var(--font-display);font-weight:800;font-size:1.6rem;margin-top:4px;letter-spacing:-.02em}
+  .st .s{font-size:.74rem;color:var(--muted)}
+
+  .panel{background:linear-gradient(180deg,var(--surface),var(--ink-2));border:1px solid var(--border);padding:18px;margin:22px 0}
+  .panel h2{font-family:var(--font-display);font-weight:800;font-size:1.05rem;margin:0 0 12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .fld{display:flex;flex-direction:column;gap:4px}
+  .fld label{font-family:var(--font-display);font-weight:700;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+  input,select{background:var(--ink-2);border:1px solid var(--border-2);color:var(--text);padding:9px 11px;font-family:var(--font-body);font-size:.92rem;border-radius:0}
+  input:focus,select:focus{outline:none;border-color:var(--gold)}
+  input.w-lg{width:190px}input.w-sm{width:92px}
+  .btn{background:var(--gold);color:#1A1406;border:1px solid var(--gold);font-family:var(--font-display);font-weight:800;font-size:.86rem;padding:10px 16px;cursor:pointer;border-radius:0}
+  .btn.ghost{background:transparent;color:var(--text);border-color:var(--border-2)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn:disabled{opacity:.5;cursor:default}
+
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th{font-family:var(--font-display);font-weight:800;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);text-align:left;padding:9px 8px;border-bottom:1px solid var(--border-2);white-space:nowrap}
+  td{padding:10px 8px;border-bottom:1px solid var(--border);color:#D7DEEA;vertical-align:middle}
+  td.r,th.r{text-align:right}
+  .lg{font-size:.7rem;color:var(--muted-2);text-transform:uppercase;letter-spacing:.06em}
+  .tag{font-family:var(--font-display);font-weight:800;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border:1px solid;white-space:nowrap}
+  .tag.w{color:var(--emerald);border-color:rgba(31,191,117,.45)}
+  .tag.l{color:var(--red);border-color:rgba(229,72,77,.45)}
+  .tag.p{color:var(--muted);border-color:var(--border-2)}
+  .mini{background:transparent;border:1px solid var(--border-2);color:var(--muted);font-size:.72rem;padding:4px 8px;cursor:pointer;border-radius:0;font-family:var(--font-display);font-weight:700}
+  .mini:hover{border-color:var(--gold);color:var(--gold)}
+  .mini.del:hover{border-color:var(--red);color:var(--red)}
+  .empty{border:1px dashed var(--border-2);padding:26px 20px;color:var(--muted);text-align:center}
+  .gate{border:1px solid rgba(233,178,74,.35);background:linear-gradient(180deg,rgba(233,178,74,.06),transparent);padding:26px 22px;text-align:center;margin:26px 0}
+  .gate h2{font-family:var(--font-display);font-weight:800;margin:0 0 8px}
+  .note{background:rgba(20,26,38,.5);border:1px solid var(--border);border-left:3px solid var(--gold);padding:14px 16px;margin:18px 0;font-size:.88rem;color:#D7DEEA}
+  footer{padding:28px 0 60px;color:var(--muted-2);font-size:.85rem;text-align:center;border-top:1px solid var(--border);margin-top:36px}
+  .age{font-family:var(--font-display);font-weight:800;font-size:.7rem;color:#1A1406;background:var(--gold);padding:2px 6px}
+  #msg{font-size:.85rem;margin-left:auto}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 120 120"><path d="M31 58 L53 82 L91 34" fill="none" stroke="#E9B24A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></span>VER<b>DIKT</b></a>
+  <a class="back" href="/">← Retour aux analyses</a>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Mon suivi</div>
+    <h1>Ta bankroll, tes paris, ton rendement réel</h1>
+    <p>Enregistre chaque pari : Verdikt calcule ton solde, ton taux de réussite et ton rendement. Tes données restent privées.</p>
+  </div>
+
+  <div id="gate" class="gate" style="display:none">
+    <h2>Connecte-toi pour suivre ta bankroll</h2>
+    <p style="color:var(--muted);margin:0 0 14px">Le suivi est inclus dans le compte gratuit. Tes paris ne sont visibles que par toi.</p>
+    <a class="btn" href="/">Se connecter depuis l'accueil</a>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="stats">
+      <div class="st"><div class="k">Bankroll actuelle</div><div class="v tnum" id="sBank">—</div><div class="s" id="sBankSub"></div></div>
+      <div class="st"><div class="k">Résultat net</div><div class="v tnum" id="sNet">—</div><div class="s" id="sNetSub"></div></div>
+      <div class="st"><div class="k">Taux de réussite</div><div class="v tnum" id="sWin">—</div><div class="s" id="sWinSub"></div></div>
+      <div class="st"><div class="k">Rendement</div><div class="v tnum" id="sRoi">—</div><div class="s">sur les mises réglées</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Ajouter un pari</h2>
+      <form class="row" id="addForm">
+        <div class="fld"><label for="fHome">Match</label><input class="w-lg" id="fHome" placeholder="Équipe / joueur" required></div>
+        <div class="fld"><label for="fAway">Adversaire</label><input class="w-lg" id="fAway" placeholder="Adversaire"></div>
+        <div class="fld"><label for="fPick">Pronostic</label><input class="w-sm" id="fPick" placeholder="1, N, 2…" required></div>
+        <div class="fld"><label for="fCote">Cote</label><input class="w-sm" id="fCote" type="number" step="0.01" min="1.01" placeholder="1.85" required></div>
+        <div class="fld"><label for="fMise">Mise (€)</label><input class="w-sm" id="fMise" type="number" step="0.01" min="0.01" placeholder="10" required></div>
+        <button class="btn" type="submit">Ajouter</button>
+        <span id="msg"></span>
+      </form>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <div class="row" style="align-items:center">
+        <div class="fld"><label for="fStart">Bankroll de départ (€)</label><input class="w-sm" id="fStart" type="number" step="1" min="0"></div>
+        <button class="btn ghost" id="saveStart" type="button">Enregistrer</button>
+        <span class="lg" style="margin-left:6px">Sert de base au calcul de ton solde.</span>
+      </div>
+    </div>
+
+    <div class="scroll"><table>
+      <thead><tr>
+        <th>Pari</th><th>Pronostic</th><th class="r">Cote</th><th class="r">Mise</th><th class="r">Gain</th><th class="r">Statut</th><th class="r">Régler</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="7" class="lg">Chargement…</td></tr></tbody>
+    </table></div>
+
+    <div class="note">
+      Le rendement se calcule sur les paris <b>réglés</b> uniquement : gain net divisé par le total misé.
+      Les paris en attente ne comptent ni dans le taux de réussite ni dans le rendement, mais leur mise
+      est déjà déduite de ta bankroll disponible.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><span class="age">18+</span> &nbsp;Outil de suivi personnel · aucune promesse de gain · jouer comporte des risques.</p>
+    <p>Aide au jeu : <b>09 74 75 13 13</b> · <a href="resultats.html">Nos résultats</a> · <a href="legal.html#responsable">Jeu responsable</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SB_URL='https://aapndxwfeyexbelwpjbw.supabase.co';
+  var SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhcG5keHdmZXlleGJlbHdwamJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MzIwMDUsImV4cCI6MjA5OTIwODAwNX0.CkUK9aRU0fA1lU69pBXkqenG5PlUrs5VFoduncBVx7w';
+  var sb=window.supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,detectSessionInUrl:true,autoRefreshToken:true}});
+  var $=function(s){return document.querySelector(s)};
+  var USER=null, START=500, BETS=[];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function eur(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+  function msg(t,ok){var m=$('#msg');m.textContent=t;m.style.color=ok?'var(--emerald)':'var(--red)';setTimeout(function(){m.textContent=''},3500)}
+
+  // gain net d'un pari : (cote-1)*mise si gagné, -mise si perdu, 0 si annulé ou en attente
+  function gain(b){
+    if(b.statut==='gagne')return (b.cote-1)*b.mise;
+    if(b.statut==='perd')return -b.mise;
+    return 0;
+  }
+  function render(){
+    var regles=BETS.filter(function(b){return b.statut==='gagne'||b.statut==='perd'});
+    var net=regles.reduce(function(s,b){return s+gain(b)},0);
+    var mise=regles.reduce(function(s,b){return s+ (+b.mise)},0);
+    var g=regles.filter(function(b){return b.statut==='gagne'}).length;
+    var enJeu=BETS.filter(function(b){return b.statut==='en_attente'}).reduce(function(s,b){return s+(+b.mise)},0);
+
+    $('#sBank').textContent=eur(START+net);
+    $('#sBank').className='v tnum '+(net>=0?'pos':'neg');
+    $('#sBankSub').textContent=enJeu>0?(eur(enJeu)+' engagés'):'aucun pari en cours';
+    $('#sNet').textContent=(net>0?'+':'')+eur(net);
+    $('#sNet').className='v tnum '+(net>=0?'pos':'neg');
+    $('#sNetSub').textContent=regles.length+' pari'+(regles.length>1?'s':'')+' réglé'+(regles.length>1?'s':'');
+    $('#sWin').textContent=regles.length?Math.round(g*100/regles.length)+' %':'—';
+    $('#sWinSub').textContent=regles.length?(g+' gagné'+(g>1?'s':'')+' sur '+regles.length):'';
+    var roi=mise?(net*100/mise):0;
+    $('#sRoi').textContent=mise?((roi>0?'+':'')+roi.toFixed(1)+' %'):'—';
+    $('#sRoi').className='v tnum '+(mise?(roi>=0?'pos':'neg'):'');
+
+    var tb=$('#rows');
+    if(!BETS.length){
+      tb.innerHTML='<tr><td colspan="7"><div class="empty"><b>Aucun pari enregistré.</b><br>'
+        +'Ajoute ton premier pari ci-dessus, ou depuis une analyse sur la page d\'accueil.</div></td></tr>';
+      return;
+    }
+    tb.innerHTML=BETS.map(function(b){
+      var gn=gain(b), st=b.statut;
+      var tag=st==='gagne'?'<span class="tag w">Gagné</span>':st==='perd'?'<span class="tag l">Perdu</span>'
+        :st==='annule'?'<span class="tag p">Annulé</span>':'<span class="tag p">En attente</span>';
+      var act=st==='en_attente'
+        ? '<button class="mini" data-id="'+b.id+'" data-s="gagne">Gagné</button> '
+          +'<button class="mini" data-id="'+b.id+'" data-s="perd">Perdu</button> '
+          +'<button class="mini" data-id="'+b.id+'" data-s="annule">Annulé</button>'
+        : '<button class="mini" data-id="'+b.id+'" data-s="en_attente">Rouvrir</button>';
+      return '<tr><td><b>'+esc(b.home)+'</b>'+(b.away?' — '+esc(b.away):'')
+        +'<div class="lg">'+esc(b.league||b.sport||'')+'</div></td>'
+        +'<td>'+esc(b.pick)+'</td>'
+        +'<td class="r tnum">'+(+b.cote).toFixed(2)+'</td>'
+        +'<td class="r tnum">'+eur(+b.mise)+'</td>'
+        +'<td class="r tnum '+(gn>0?'pos':gn<0?'neg':'')+'">'+(st==='en_attente'||st==='annule'?'—':((gn>0?'+':'')+eur(gn)))+'</td>'
+        +'<td class="r">'+tag+'</td>'
+        +'<td class="r">'+act+' <button class="mini del" data-id="'+b.id+'" data-s="supprimer">✕</button></td></tr>';
+    }).join('');
+  }
+
+  async function load(){
+    var r=await sb.from('verdikt_bets').select('*').order('created_at',{ascending:false});
+    BETS=(r.data)||[];
+    var p=await sb.from('verdikt_profiles').select('bankroll_depart').eq('user_id',USER.id).maybeSingle();
+    if(p.data&&p.data.bankroll_depart!=null)START=+p.data.bankroll_depart;
+    $('#fStart').value=START;
+    render();
+  }
+
+  $('#addForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var b={user_id:USER.id,home:$('#fHome').value.trim(),away:$('#fAway').value.trim(),
+      pick:$('#fPick').value.trim(),cote:parseFloat($('#fCote').value),mise:parseFloat($('#fMise').value)};
+    if(!b.home||!b.pick||!(b.cote>1)||!(b.mise>0)){msg('Vérifie les champs.',false);return}
+    var r=await sb.from('verdikt_bets').insert(b).select().single();
+    if(r.error){msg('Erreur : '+r.error.message,false);return}
+    BETS.unshift(r.data);render();
+    ['fHome','fAway','fPick','fCote','fMise'].forEach(function(id){$('#'+id).value=''});
+    msg('Pari ajouté.',true);
+  });
+
+  $('#rows').addEventListener('click',async function(e){
+    var b=e.target.closest('button[data-id]');if(!b)return;
+    var id=b.dataset.id, s=b.dataset.s;
+    if(s==='supprimer'){
+      if(!confirm('Supprimer ce pari ?'))return;
+      var d=await sb.from('verdikt_bets').delete().eq('id',id);
+      if(d.error){msg('Erreur : '+d.error.message,false);return}
+      BETS=BETS.filter(function(x){return x.id!==id});render();return;
+    }
+    var u=await sb.from('verdikt_bets').update({statut:s}).eq('id',id).select().single();
+    if(u.error){msg('Erreur : '+u.error.message,false);return}
+    BETS=BETS.map(function(x){return x.id===id?u.data:x});render();
+  });
+
+  $('#saveStart').addEventListener('click',async function(){
+    var v=parseFloat($('#fStart').value);
+    if(!(v>=0)){msg('Montant invalide.',false);return}
+    var r=await sb.from('verdikt_profiles').update({bankroll_depart:v}).eq('user_id',USER.id);
+    if(r.error){msg('Erreur : '+r.error.message,false);return}
+    START=v;render();msg('Bankroll de départ enregistrée.',true);
+  });
+
+  sb.auth.getSession().then(function(r){
+    var s=r.data.session;
+    if(!s||!s.user){$('#gate').style.display='';return}
+    USER=s.user;$('#app').style.display='';load();
+  });
+})();
+</script>
+</body>
+</html>

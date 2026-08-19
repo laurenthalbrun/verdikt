@@ -1,0 +1,529 @@
+<title>Verdikt — L'analyse avant la mise</title>
+<meta name="description" content="Analyses sportives poussées, gestion de mise et détection d'arbitrage. Le verdict avant de parier — sans promesse, sans réseaux sociaux.">
+<style>
+  :root{
+    --ink:#0A0E17;
+    --ink-2:#0D1220;
+    --surface:#141A26;
+    --surface-2:#182031;
+    --border:#232B3A;
+    --border-2:#2E3850;
+    --gold:#E9B24A;
+    --gold-soft:#F0C878;
+    --emerald:#1FBF75;
+    --red:#E5484D;
+    --text:#F2F5FA;
+    --muted:#9AA6B8;
+    --muted-2:#6B7688;
+    --font-display:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:1140px;
+    --r:14px;
+  }
+  /* committed dark world — a night sportsbook. Force-light stays legible via same tokens. */
+  :root[data-theme="light"]{ color-scheme:dark; }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--ink);color:var(--text);
+    font-family:var(--font-body);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+  .tnum{font-variant-numeric:tabular-nums}
+  .eyebrow{font-family:var(--font-display);font-weight:800;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .muted{color:var(--muted)}
+
+  /* ---- buttons ---- */
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--font-display);font-weight:800;
+    font-size:.95rem;letter-spacing:.01em;padding:.85em 1.35em;border-radius:11px;cursor:pointer;
+    border:1px solid transparent;transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .btn-gold{background:var(--gold);color:#1A1406;box-shadow:0 1px 0 #F6D79A inset}
+  .btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 24px -8px rgba(233,178,74,.5)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border-2)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---- nav ---- */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-in{display:flex;align-items:center;gap:28px;height:66px}
+  .brand{font-family:var(--font-display);font-weight:800;font-size:1.32rem;letter-spacing:-.01em;display:flex;align-items:center;gap:.5em}
+  .brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(150deg,var(--gold),#B9832A);
+    display:grid;place-items:center;color:#1A1406;font-size:.95rem;font-weight:900;box-shadow:0 2px 10px -2px rgba(233,178,74,.6)}
+  .brand b{color:var(--gold)}
+  nav.links{display:flex;gap:26px;margin-left:12px}
+  nav.links a{font-size:.92rem;color:var(--muted);font-weight:500}
+  nav.links a:hover{color:var(--text)}
+  .nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+  @media(max-width:820px){nav.links{display:none}.nav-cta .btn-ghost{display:none}}
+
+  /* ---- hero ---- */
+  .hero{position:relative;padding:96px 0 84px;overflow:hidden;background:#05070C}
+  .hero canvas#fx{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  /* cinematic overlays: real build swaps these for a GPT Image 2 stadium-night photo */
+  .hero-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 8%,transparent 40%,rgba(5,7,12,.55) 100%),
+               linear-gradient(180deg,rgba(5,7,12,.35),transparent 30%,transparent 62%,#05070C 100%)}
+  .hero-glow{position:absolute;left:50%;top:-8%;width:1000px;height:560px;transform:translateX(-50%);
+    background:radial-gradient(ellipse at center,rgba(233,178,74,.22),transparent 60%);filter:blur(6px);z-index:1;pointer-events:none}
+  .hero .wrap{position:relative;z-index:3}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:52px 0 50px}}
+  h1.title{font-size:clamp(2.5rem,6vw,4.2rem);font-weight:800}
+  h1.title .gold{color:var(--gold)}
+  .lead{font-size:1.16rem;color:var(--muted);max-width:34ch;margin:22px 0 30px;line-height:1.55}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{margin-top:18px;font-size:.85rem;color:var(--muted-2);display:flex;align-items:center;gap:8px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(31,191,117,.18)}
+
+  /* ---- product card (hero) ---- */
+  .card{background:linear-gradient(180deg,var(--surface),var(--ink-2));border:1px solid var(--border);border-radius:var(--r)}
+  .analysis{padding:0;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+  .an-top{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .comp{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .verdict-stamp{font-family:var(--font-display);font-weight:800;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);border:1px solid rgba(233,178,74,.4);border-radius:6px;padding:4px 8px}
+  .match{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 6px}
+  .team{display:flex;flex-direction:column;gap:6px;align-items:center;width:38%}
+  /* logo-ready crest: real app drops <img class="logo"> from a licensed data feed here.
+     In the published mockup, external images are CSP-blocked, so we show an
+     authentic-club-colour monogram crest (colours aren't protected). */
+  .crest{width:46px;height:46px;border-radius:12px;position:relative;overflow:hidden;
+    display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1rem;
+    color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 14px -6px rgba(0,0,0,.7)}
+  .crest .logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px;background:#fff}
+  .crest.psg{background:linear-gradient(120deg,#0A1E4A 0 42%,#D6122E 42% 58%,#0A1E4A 58%)}
+  .crest.om{background:#2FA9E0;color:#0A2A44}
+  .crest.rma{background:#F4F5F7;color:#00296B}
+  .crest.bar{background:linear-gradient(120deg,#A50044 0 50%,#004D98 50%)}
+  .team span{font-size:.9rem;font-weight:600;text-align:center}
+  .vs{font-family:var(--font-display);font-weight:800;color:var(--muted-2);font-size:.8rem}
+  .odds-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px}
+  .odd{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 8px;text-align:center;transition:border-color .15s}
+  .odd.pick{border-color:var(--gold);background:linear-gradient(180deg,rgba(233,178,74,.1),transparent)}
+  .odd small{display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+  .odd b{font-family:var(--font-display);font-size:1.15rem;letter-spacing:-.01em}
+  .odd.pick b{color:var(--gold)}
+  .an-verdict{padding:6px 18px 18px}
+  .vline{display:flex;align-items:center;justify-content:space-between;font-size:.85rem;padding:9px 0;border-top:1px solid var(--border)}
+  .vline .k{color:var(--muted)}
+  .vline .v{font-weight:700;font-family:var(--font-display)}
+  .conf{display:flex;align-items:center;gap:10px}
+  .meter{width:120px;height:7px;border-radius:4px;background:var(--surface-2);overflow:hidden;border:1px solid var(--border)}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),#3ad98f);border-radius:4px}
+  .stake{margin-top:12px;background:var(--ink);border:1px dashed var(--border-2);border-radius:11px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between}
+  .stake .lab{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .stake .amt{font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:var(--gold)}
+  .stake .sub{font-size:.72rem;color:var(--muted-2)}
+
+  /* ---- section frame ---- */
+  section{padding:76px 0}
+  .sec-head{max-width:60ch;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:12px 0 0}
+  .sec-head p{color:var(--muted);font-size:1.05rem;margin:14px 0 0}
+
+  /* trust strip */
+  .trust{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--ink-2)}
+  .trust .wrap{display:flex;align-items:center;gap:26px;padding:20px 24px;flex-wrap:wrap}
+  .trust .stmt{font-family:var(--font-display);font-weight:700;font-size:.92rem}
+  .trust .stmt b{color:var(--gold)}
+  .leagues{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+  .league{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-weight:600}
+
+  /* feature grid */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.grid3{grid-template-columns:1fr}}
+  .feat{padding:26px 24px}
+  .feat .n{font-family:var(--font-display);font-weight:800;font-size:.8rem;color:var(--gold);letter-spacing:.05em}
+  .feat h3{font-size:1.25rem;margin:14px 0 8px}
+  .feat p{color:var(--muted);font-size:.95rem;margin:0}
+
+  /* money management showcase */
+  .mm{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:860px){.mm{grid-template-columns:1fr;gap:28px}}
+  .mm-panel{padding:26px}
+  .field{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)}
+  .field:last-child{border-bottom:0}
+  .field .k{color:var(--muted);font-size:.92rem}
+  .field .v{font-family:var(--font-display);font-weight:700;font-size:1.05rem}
+  .modes{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+  .chip{font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:20px;border:1px solid var(--border-2);color:var(--muted);font-family:var(--font-display)}
+  .chip.on{background:var(--gold);color:#1A1406;border-color:var(--gold)}
+  .mm-out{margin-top:18px;text-align:center;background:var(--ink);border:1px solid var(--border);border-radius:12px;padding:20px}
+  .mm-out .big{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--gold);line-height:1}
+  .mm-out small{color:var(--muted);font-size:.82rem}
+  .spark{margin-top:16px;width:100%;height:70px;display:block}
+
+  /* pricing */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  @media(max-width:860px){.prices{grid-template-columns:1fr}}
+  .price{padding:28px 24px;display:flex;flex-direction:column}
+  .price.feature{border-color:var(--gold);box-shadow:0 30px 60px -40px rgba(233,178,74,.4);position:relative}
+  .price .tag{position:absolute;top:-11px;left:24px;background:var(--gold);color:#1A1406;font-family:var(--font-display);font-weight:800;
+    font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+  .price .plan{font-family:var(--font-display);font-weight:800;font-size:1.15rem}
+  .price .amt{font-family:var(--font-display);font-weight:800;font-size:2.7rem;margin:10px 0 2px;letter-spacing:-.02em}
+  .price .amt small{font-size:.95rem;color:var(--muted);font-weight:600}
+  .price ul{list-style:none;padding:0;margin:18px 0 22px;display:flex;flex-direction:column;gap:11px;flex:1}
+  .price li{font-size:.92rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+  .price li::before{content:"";width:16px;height:16px;flex:none;margin-top:3px;border-radius:5px;background:rgba(31,191,117,.14);
+    box-shadow:inset 0 0 0 1px rgba(31,191,117,.5)}
+  .price li b{color:var(--text);font-weight:600}
+
+  /* referral */
+  .ref{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:860px){.ref{grid-template-columns:1fr;gap:28px}}
+  .ref-calc{padding:28px}
+  .ref-eq{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 4px}
+  .ref-eq .b{font-family:var(--font-display);font-weight:800;font-size:1.5rem;text-align:center}
+  .ref-eq .b small{display:block;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-top:3px}
+  .ref-eq .op{color:var(--muted-2);font-size:1.3rem;font-weight:700}
+  .ref-out{font-family:var(--font-display);font-weight:800;font-size:2.4rem;color:var(--emerald)}
+
+  /* manifesto */
+  .mani{background:linear-gradient(180deg,var(--surface),var(--ink-2));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .mani .wrap{padding:64px 24px;text-align:center}
+  .mani h2{font-size:clamp(1.7rem,3.4vw,2.5rem);max-width:22ch;margin:14px auto 0}
+  .mani p{color:var(--muted);max-width:56ch;margin:18px auto 0;font-size:1.05rem}
+
+  /* faq */
+  details{border:1px solid var(--border);border-radius:12px;padding:2px 20px;background:var(--surface);margin-bottom:12px}
+  details summary{cursor:pointer;list-style:none;padding:18px 0;font-family:var(--font-display);font-weight:700;font-size:1.02rem;display:flex;justify-content:space-between;gap:16px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--gold);font-size:1.4rem;font-weight:700;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+
+  /* footer */
+  footer{border-top:1px solid var(--border);padding:44px 0 34px;color:var(--muted-2)}
+  .foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .foot-legal{font-size:.8rem;max-width:60ch;line-height:1.5}
+  .foot-links{display:flex;gap:20px;font-size:.85rem}
+  .foot-links a:hover{color:var(--text)}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#"><span class="mark">V</span>VER<b>DIKT</b></a>
+    <nav class="links">
+      <a href="#produit">Le produit</a>
+      <a href="#mm">Gestion de mise</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#parrainage">Parrainage</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#">Se connecter</a>
+      <a class="btn btn-gold" href="#tarifs">Commencer gratuitement</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="hero-vignette"></div>
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">L'analyse avant la mise</span>
+        <h1 class="title">Le <span class="gold">verdict</span><br>avant de parier.</h1>
+        <p class="lead">Des analyses poussées sur tous les sports, une gestion de mise chiffrée et la détection d'arbitrage. On vous donne la lecture — jamais la promesse.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#tarifs">Commencer — 2 analyses/jour offertes</a>
+          <a class="btn btn-ghost" href="#produit">Voir une analyse</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span> Aucune carte requise pour l'offre gratuite · Résiliable à tout moment</div>
+      </div>
+
+      <div class="card analysis reveal" aria-label="Exemple d'analyse">
+        <div class="an-top">
+          <span class="comp">Ligue 1 · J24 · 21:00</span>
+          <span class="verdict-stamp">Verdict</span>
+        </div>
+        <div class="match">
+          <div class="team">
+            <span class="crest psg"><!-- <img class="logo" src="{licensed_feed_logo_url}" alt="Paris SG"> -->PSG</span>
+            <span>Paris SG</span>
+          </div>
+          <span class="vs">VS</span>
+          <div class="team">
+            <span class="crest om"><!-- <img class="logo" src="{licensed_feed_logo_url}" alt="Marseille"> -->OM</span>
+            <span>Marseille</span>
+          </div>
+        </div>
+        <div class="odds-row">
+          <div class="odd pick"><small>1 · Domicile</small><b class="tnum">1.72</b></div>
+          <div class="odd"><small>Nul</small><b class="tnum">3.90</b></div>
+          <div class="odd"><small>2 · Extérieur</small><b class="tnum">4.60</b></div>
+        </div>
+        <div class="an-verdict">
+          <div class="vline"><span class="k">Marché conseillé</span><span class="v">Domicile — 1.72</span></div>
+          <div class="vline"><span class="k">Probabilité estimée</span><span class="v tnum" style="color:var(--gold)">63 %</span></div>
+          <div class="vline">
+            <span class="k">Confiance</span>
+            <span class="conf"><span class="meter"><i style="width:76%"></i></span><span class="v tnum">4/5</span></span>
+          </div>
+          <div class="stake">
+            <div>
+              <div class="lab">Mise conseillée · ¼ Kelly</div>
+              <div class="sub">Bankroll 500 € · discipline, pas garantie</div>
+            </div>
+            <div class="amt tnum">14 €</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <span class="stmt">Pas sur les réseaux sociaux. <b>C'est un choix assumé.</b></span>
+    <div class="leagues">
+      <span class="league">Football</span><span class="league">Tennis</span><span class="league">Basket</span>
+      <span class="league">Rugby</span><span class="league">NHL</span><span class="league">MMA</span><span class="league">+ 20 sports</span>
+    </div>
+  </div>
+</div>
+
+<section id="produit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ce que vous obtenez</span>
+      <h2>La donnée en clair, la décision entre vos mains.</h2>
+      <p>Pas de « pari sûr ». Une lecture argumentée, une probabilité estimée et un niveau de confiance affichés en toute transparence — sur chaque événement, dans votre langue.</p>
+    </div>
+    <div class="grid3">
+      <div class="card feat reveal">
+        <div class="n">Analyse</div>
+        <h3>Tous les sports, en profondeur</h3>
+        <p>Forme, compositions, contexte, cotes multi-bookmakers. Une analyse complète par match, prête à lire — ou à diffuser pour les tipsters.</p>
+      </div>
+      <div class="card feat reveal">
+        <div class="n">Discipline</div>
+        <h3>La bonne mise, calculée</h3>
+        <p>Le simulateur de gestion de bankroll vous dit combien engager selon votre capital et le niveau de confiance. Kelly fractionné par défaut.</p>
+      </div>
+      <div class="card feat reveal">
+        <div class="n">Arbitrage</div>
+        <h3>Les surebets, détectés</h3>
+        <p>Quand un écart de cotes garantit un gain quel que soit le résultat, Verdikt le repère et calcule vos mises de couverture. <span class="muted">(Elite)</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mm" style="background:var(--ink-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Gestion de mise</span>
+      <h2>Miser efficacement, pas au feeling.</h2>
+      <p>Le même pari mal dimensionné ruine un bankroll. Verdikt calcule la fraction optimale à engager — et vous montre la variance, pas juste un chiffre.</p>
+    </div>
+    <div class="mm">
+      <div class="card mm-panel reveal">
+        <div class="field"><span class="k">Bankroll</span><span class="v tnum">500 €</span></div>
+        <div class="field"><span class="k">Cote</span><span class="v tnum">1.72</span></div>
+        <div class="field"><span class="k">Probabilité estimée</span><span class="v tnum">63 %</span></div>
+        <div class="modes">
+          <span class="chip">Kelly plein</span>
+          <span class="chip on">¼ Kelly</span>
+          <span class="chip">Mise à plat</span>
+          <span class="chip">% fixe</span>
+        </div>
+        <div class="mm-out">
+          <div class="big tnum">14 €</div>
+          <small>soit 2,8 % du bankroll — mode prudent recommandé</small>
+          <canvas class="spark" id="spark" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 style="font-size:1.5rem">Conçu pour protéger, pas pour promettre.</h3>
+        <p class="muted" style="margin-top:14px">Le critère de Kelly maximise la croissance d'un bankroll <em>si</em> la probabilité est juste. Comme aucune analyse ne bat le marché à coup sûr, Verdikt part par défaut sur <b style="color:var(--text)">¼ Kelly</b> — vous gardez le contrôle du risque, et la courbe de variance vous montre à quoi vous attendre.</p>
+        <p class="muted" style="margin-top:14px">C'est un outil de <b style="color:var(--text)">discipline</b>. Aucun gain n'est garanti — et on préfère vous le dire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Tarifs</span>
+      <h2>Clairs, sans piège, sans engagement.</h2>
+      <p>Une grille transparente est notre premier signal de sérieux. Vous commencez gratuitement, vous montez si l'outil vous sert.</p>
+    </div>
+    <div class="prices">
+      <div class="card price reveal">
+        <div class="plan">Gratuit</div>
+        <div class="amt tnum">0 €</div>
+        <ul>
+          <li><b>2 analyses poussées</b>&nbsp;par jour</li>
+          <li>Tous les sports visibles</li>
+          <li>Gestion de mise de base</li>
+        </ul>
+        <a class="btn btn-ghost" href="#">Créer un compte</a>
+      </div>
+      <div class="card price feature reveal">
+        <span class="tag">Le plus choisi</span>
+        <div class="plan" style="color:var(--gold)">Pro</div>
+        <div class="amt tnum">19 €<small>/mois</small></div>
+        <ul>
+          <li><b>Analyses illimitées</b>, tous sports</li>
+          <li>Historique &amp; stats avancées</li>
+          <li><b>Export tipster</b>&nbsp;prêt à poster</li>
+          <li>Simulateur de mise complet</li>
+        </ul>
+        <a class="btn btn-gold" href="#">Passer Pro</a>
+      </div>
+      <div class="card price reveal">
+        <div class="plan">Elite</div>
+        <div class="amt tnum">49 €<small>/mois</small></div>
+        <ul>
+          <li>Tout le plan Pro</li>
+          <li><b>Scanner d'arbitrage</b>&nbsp;&amp; value bets</li>
+          <li>Calcul des mises de couverture</li>
+          <li>Support prioritaire</li>
+        </ul>
+        <a class="btn btn-ghost" href="#">Passer Elite</a>
+      </div>
+    </div>
+    <p class="muted" style="text-align:center;margin-top:26px;font-size:.92rem">Formation arbitrage en visio : <b style="color:var(--text)">97 €</b> en groupe · <b style="color:var(--text)">199 €</b> en 1-à-1 — paiement par carte, incluse dans l'abonnement Elite annuel.</p>
+  </div>
+</section>
+
+<section id="parrainage" style="background:var(--ink-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="ref">
+      <div class="reveal">
+        <span class="eyebrow">Parrainage</span>
+        <h2 style="font-size:clamp(1.9rem,3.6vw,2.7rem);margin-top:12px">Vous partagez l'outil.<br>On vous reverse 25 %.</h2>
+        <p class="muted" style="margin-top:16px">Chaque personne qui s'abonne avec votre code vous rapporte <b style="color:var(--text)">25 % de son abonnement, chaque mois, tant qu'elle reste</b>. Versé automatiquement sur votre PayPal dès 20 € atteints.</p>
+        <p class="muted" style="margin-top:12px">Le filleul, lui, obtient <b style="color:var(--text)">-50 % son premier mois</b>. Un seul niveau, jamais de pyramide.</p>
+        <a class="btn btn-gold" href="#" style="margin-top:22px">Obtenir mon code</a>
+      </div>
+      <div class="card ref-calc reveal">
+        <div class="muted" style="font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700">Un tipster, sa communauté</div>
+        <div class="ref-eq">
+          <div class="b tnum">50<small>filleuls Pro</small></div>
+          <div class="op">×</div>
+          <div class="b tnum">25 %<small>de 19 €</small></div>
+          <div class="op">=</div>
+        </div>
+        <div class="ref-out tnum">237 € / mois</div>
+        <p class="muted" style="margin-top:12px;font-size:.9rem">Reversés automatiquement, tant que ses filleuls restent abonnés. Ses bons pronos deviennent un revenu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mani">
+  <div class="wrap">
+    <span class="eyebrow">Notre parti pris</span>
+    <h2>Nous ne sommes pas sur les réseaux sociaux. Et c'est voulu.</h2>
+    <p>Les pronostics sur Instagram et Telegram, c'est le terrain des faux screenshots et des « 100 % gagnant ». Pour ne pas être confondus avec eux, on garde un canal classique : un produit, un prix clair, aucune promesse de gain. Vous nous trouvez par le bouche-à-oreille et la recherche — pas par la hype.</p>
+  </div>
+</div>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <div class="sec-head reveal" style="margin-bottom:32px">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Ce qu'il faut savoir.</h2>
+    </div>
+    <details class="reveal"><summary>Verdikt garantit-il des gains ?</summary><p>Non, et personne ne le peut honnêtement. Les cotes des bookmakers sont un marché très efficient. Verdikt vous donne une lecture argumentée, une probabilité estimée et un niveau de confiance — un outil d'aide à la décision, jamais une promesse.</p></details>
+    <details class="reveal"><summary>Pourquoi pas de compte Instagram ou Telegram ?</summary><p>C'est un choix assumé. Ces canaux sont saturés d'arnaques aux pronostics. Rester à l'écart est notre façon de ne pas y être associés. On grandit par la qualité et le bouche-à-oreille, récompensé via le parrainage.</p></details>
+    <details class="reveal"><summary>Comment marche la gestion de mise ?</summary><p>À partir de votre bankroll, de la cote et de la probabilité estimée, le simulateur calcule la fraction optimale à engager (critère de Kelly). Il part par défaut sur ¼ Kelly, plus prudent, et affiche la courbe de variance pour que vous voyiez le risque réel.</p></details>
+    <details class="reveal"><summary>L'offre gratuite est-elle vraiment utilisable ?</summary><p>Oui : 2 analyses complètes par jour, sur tous les sports, sans carte bancaire. Le freemium n'est pas bridé — c'est notre vitrine.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="#" style="font-size:1.15rem"><span class="mark" style="width:22px;height:22px;font-size:.8rem">V</span>VER<b>DIKT</b></a>
+      <p class="foot-legal" style="margin-top:14px">Verdikt fournit des analyses sportives à titre informatif. Aucun gain n'est garanti. Les paris comportent un risque de perte. Jouer comporte des risques : endettement, isolement, dépendance. Interdit aux mineurs.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#tarifs">Tarifs</a><a href="#parrainage">Parrainage</a><a href="#faq">FAQ</a><a href="#">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // cinematic stadium-night scene (canvas). In the real build this layer is a
+  // GPT Image 2 photo of a floodlit night stadium; here we render the atmosphere.
+  var c=document.getElementById('fx');
+  if(c){
+    var x=c.getContext('2d'),W,H,DPR=Math.min(2,window.devicePixelRatio||1),motes=[],t=0;
+    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);seedMotes();}
+    function seedMotes(){motes=[];var n=Math.round(Math.min(90,W/13));for(var i=0;i<n;i++)motes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.3+.06,a:Math.random()*.45+.08,d:Math.random()*6});}
+    function beam(cx,cy,ang,len,spread,glow){
+      x.save();x.translate(cx,cy);x.rotate(ang);
+      var g=x.createLinearGradient(0,0,0,len);
+      g.addColorStop(0,'rgba(240,200,120,'+glow+')');g.addColorStop(.5,'rgba(233,178,74,'+glow*.35+')');g.addColorStop(1,'rgba(233,178,74,0)');
+      x.fillStyle=g;x.beginPath();x.moveTo(-6,0);x.lineTo(-spread,len);x.lineTo(spread,len);x.lineTo(6,0);x.closePath();x.fill();
+      x.restore();
+    }
+    function scene(){
+      x.clearRect(0,0,W,H);
+      // sky
+      var sky=x.createLinearGradient(0,0,0,H);
+      sky.addColorStop(0,'#0A1024');sky.addColorStop(.45,'#070B16');sky.addColorStop(1,'#04060B');
+      x.fillStyle=sky;x.fillRect(0,0,W,H);
+      // top glow
+      var tg=x.createRadialGradient(W*.5,-H*.15,10,W*.5,-H*.15,H*1.1);
+      tg.addColorStop(0,'rgba(233,178,74,.16)');tg.addColorStop(1,'rgba(233,178,74,0)');
+      x.fillStyle=tg;x.fillRect(0,0,W,H);
+      // floodlight beams (additive), gentle sway
+      x.globalCompositeOperation='lighter';
+      var sway=reduce?0:Math.sin(t*.008)*.05;
+      beam(W*.16,-30,0.42+sway,H*1.1,W*.30,.16);
+      beam(W*.84,-30,-0.42-sway,H*1.1,W*.30,.16);
+      beam(W*.5,-40,0+sway*.5,H*1.15,W*.22,.10);
+      x.globalCompositeOperation='source-over';
+      // crowd band (bokeh)
+      var cy=H*.52;
+      for(var i=0;i<Math.min(220,W/5);i++){
+        var px=(i*53.7%W),py=cy+((i*29)%40)-20,rr=(i%5)*.5+.5,al=((i%7)/7)*.16+.03;
+        x.fillStyle='rgba('+(220+(i%3)*10)+',210,180,'+al+')';x.beginPath();x.arc(px,py,rr,0,7);x.fill();
+      }
+      // pitch with perspective lines
+      var hz=H*.66;
+      var pg=x.createLinearGradient(0,hz,0,H);
+      pg.addColorStop(0,'rgba(20,40,30,.35)');pg.addColorStop(1,'rgba(8,16,12,.9)');
+      x.fillStyle=pg;x.fillRect(0,hz,W,H-hz);
+      x.strokeStyle='rgba(120,150,130,.10)';x.lineWidth=1;
+      var vx=W*.5;
+      for(var l=-6;l<=6;l++){x.beginPath();x.moveTo(vx+l*18,hz);x.lineTo(vx+l*160,H);x.stroke();}
+      for(var r=1;r<=4;r++){var yy=hz+(H-hz)*(r*r/18);x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.globalAlpha=.5;x.stroke();x.globalAlpha=1;}
+      // gold motes drifting up
+      for(var m=0;m<motes.length;m++){var p=motes[m];if(!reduce){p.y-=p.s;p.x+=Math.sin((t+p.d*60)*.01)*.15;}if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+        x.fillStyle='rgba(233,178,74,'+p.a*.55+')';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+      t++;if(!reduce)requestAnimationFrame(scene);
+    }
+    size();scene();window.addEventListener('resize',function(){size();if(reduce)scene();});
+  }
+
+  // sparkline: bankroll variance band
+  var s=document.getElementById('spark');if(s){var g=s.getContext('2d');function sp(){var w=s.clientWidth,h=s.clientHeight,d=Math.min(2,window.devicePixelRatio||1);s.width=w*d;s.height=h*d;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+    function line(seedv,col,alpha){g.beginPath();var y=h*.62;for(var i=0;i<=w;i+=4){var t=i/w;var drift=-t*h*.28;var noise=Math.sin(i*.09+seedv)*8+Math.sin(i*.021+seedv*2)*14;var yy=y+drift+noise;if(i===0)g.moveTo(i,yy);else g.lineTo(i,yy);}g.strokeStyle=col;g.globalAlpha=alpha;g.lineWidth=2;g.stroke();g.globalAlpha=1;}
+    line(3,'rgba(154,166,184,.35)',1);line(9,'rgba(154,166,184,.25)',1);line(0,'#E9B24A',1);}
+    sp();window.addEventListener('resize',sp);}
+
+  // scroll reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+</script>

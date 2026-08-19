@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Verdikt">
+  <rect width="120" height="120" rx="27" fill="#0D1220"/>
+  <rect x="1.5" y="1.5" width="117" height="117" rx="25.5" fill="none" stroke="#2E3850" stroke-width="1.5"/>
+  <path d="M31 58 L53 82 L91 34" fill="none" stroke="#E9B24A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

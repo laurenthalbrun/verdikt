@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verdikt — Analyses du jour</title>
+<style>
+  :root{
+    --ink:#0A0E17;--ink-2:#0D1220;--surface:#141A26;--surface-2:#182031;
+    --border:#232B3A;--border-2:#2E3850;--gold:#E9B24A;--gold-soft:#F0C878;
+    --emerald:#1FBF75;--red:#E5484D;--text:#F2F5FA;--muted:#9AA6B8;--muted-2:#6B7688;
+    --font-display:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:1180px;--r:14px;
+  }
+  :root[data-theme="light"]{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+  .tnum{font-variant-numeric:tabular-nums}
+  .muted{color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--font-display);font-weight:800;font-size:.92rem;padding:.75em 1.2em;border-radius:11px;cursor:pointer;border:1px solid transparent;transition:transform .12s,background .15s,box-shadow .15s}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .btn-gold{background:var(--gold);color:#1A1406}
+  .btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 24px -8px rgba(233,178,74,.5)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border-2)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .card{background:linear-gradient(180deg,var(--surface),var(--ink-2));border:1px solid var(--border);border-radius:var(--r)}
+
+  /* top bar */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-in{display:flex;align-items:center;gap:22px;height:64px}
+  .brand{font-family:var(--font-display);font-weight:800;font-size:1.24rem;display:flex;align-items:center;gap:.5em}
+  .brand .mark{width:25px;height:25px;border-radius:7px;background:linear-gradient(150deg,var(--gold),#B9832A);display:grid;place-items:center;color:#1A1406;font-weight:900;font-size:.9rem}
+  .brand b{color:var(--gold)}
+  .nav-in .spacer{margin-left:auto}
+  .plan-pill{font-family:var(--font-display);font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:6px 12px}
+  .quota{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .quota b{color:var(--gold)}
+  @media(max-width:720px){.quota{display:none}}
+
+  /* page head */
+  .pagehead{padding:30px 0 10px}
+  .pagehead h1{font-size:clamp(1.6rem,4vw,2.2rem)}
+  .pagehead .sub{color:var(--muted);margin-top:6px;font-size:.95rem}
+
+  /* sport tabs */
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;font-family:var(--font-display);font-weight:700;font-size:.85rem;color:var(--muted);border:1px solid var(--border);border-radius:22px;padding:8px 15px;cursor:pointer;white-space:nowrap;background:transparent}
+  .tab.on{background:var(--gold);color:#1A1406;border-color:var(--gold)}
+  .tab:hover:not(.on){border-color:var(--gold);color:var(--text)}
+
+  /* layout */
+  .app-grid{display:grid;grid-template-columns:1fr 340px;gap:26px;padding:14px 0 60px;align-items:start}
+  @media(max-width:940px){.app-grid{grid-template-columns:1fr}}
+  .matches{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:620px){.matches{grid-template-columns:1fr}}
+
+  /* match card */
+  .mc{overflow:hidden;position:relative}
+  .mc-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .comp{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stamp{font-family:var(--font-display);font-weight:800;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(233,178,74,.4);border-radius:6px;padding:3px 7px}
+  .mc-teams{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 4px}
+  .team{display:flex;flex-direction:column;gap:6px;align-items:center;width:40%}
+  .crest{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:.9rem;color:#fff;border:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden}
+  .crest .logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px;background:#fff}
+  .team span{font-size:.82rem;font-weight:600;text-align:center}
+  .vs{font-family:var(--font-display);font-weight:800;color:var(--muted-2);font-size:.72rem}
+  .odds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px 16px}
+  .odd{background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:8px 6px;text-align:center}
+  .odd.pick{border-color:var(--gold);background:linear-gradient(180deg,rgba(233,178,74,.1),transparent)}
+  .odd small{display:block;font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+  .odd b{font-family:var(--font-display);font-size:1.02rem}
+  .odd.pick b{color:var(--gold)}
+  .mc-foot{padding:4px 16px 14px}
+  .row{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;padding:7px 0;border-top:1px solid var(--border)}
+  .row .k{color:var(--muted)}
+  .row .v{font-weight:700;font-family:var(--font-display)}
+  .meter{width:96px;height:6px;border-radius:4px;background:var(--surface-2);overflow:hidden;border:1px solid var(--border);display:inline-block;vertical-align:middle;margin-right:8px}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),#3ad98f)}
+
+  .mc.locked .mc-teams,.mc.locked .odds,.mc.locked .mc-foot{filter:blur(6px);opacity:.5;pointer-events:none;user-select:none}
+  .lock-ov{position:absolute;inset:0;top:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;background:linear-gradient(180deg,rgba(13,18,32,.2),rgba(13,18,32,.75))}
+  .lock-ov .t{font-family:var(--font-display);font-weight:800;font-size:1.02rem}
+  .lock-ov .d{font-size:.85rem;color:var(--muted);max-width:26ch}
+
+  /* side panels */
+  .side{display:flex;flex-direction:column;gap:20px;position:sticky;top:84px}
+  .panel{padding:20px}
+  .panel h3{font-size:1.05rem;margin-bottom:4px}
+  .panel .h-sub{color:var(--muted);font-size:.82rem;margin-bottom:14px}
+  .field{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)}
+  .field:last-of-type{border-bottom:0}
+  .field .k{color:var(--muted);font-size:.9rem}
+  .field .v{font-family:var(--font-display);font-weight:700}
+  .modes{display:flex;gap:7px;margin:14px 0 2px;flex-wrap:wrap}
+  .chip{font-size:.75rem;font-weight:700;padding:6px 11px;border-radius:20px;border:1px solid var(--border-2);color:var(--muted);font-family:var(--font-display);cursor:pointer}
+  .chip.on{background:var(--gold);color:#1A1406;border-color:var(--gold)}
+  .mm-out{margin-top:16px;text-align:center;background:var(--ink);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .mm-out .big{font-family:var(--font-display);font-weight:800;font-size:2.3rem;color:var(--gold);line-height:1}
+  .mm-out small{color:var(--muted);font-size:.8rem}
+  .arb{border-color:rgba(233,178,74,.35)}
+  .arb .lockrow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+  .arb-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--border);font-size:.85rem}
+  .arb-item .m{font-family:var(--font-display);font-weight:800;color:var(--emerald)}
+  .blurwrap{position:relative}
+  .blurwrap.locked > .arb-list{filter:blur(5px);opacity:.5}
+  .arb-lockov{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center}
+
+  footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted-2);font-size:.8rem}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="mark">V</span>VER<b>DIKT</b></a>
+    <div class="spacer"></div>
+  </div>
+</header>
+
+<div class="wrap pagehead">
+  <h1>Analyses du jour</h1>
+  <div class="sub">Mercredi 6 août · 42 événements analysés · lecture, probabilité estimée et mise conseillée — aucune promesse de gain.</div>
+  <div class="tabs">
+    <span class="tab on">Tous</span><span class="tab">Football</span><span class="tab">Tennis</span>
+    <span class="tab">Basket</span><span class="tab">Rugby</span><span class="tab">NHL</span><span class="tab">MMA</span><span class="tab">Baseball</span>
+  </div>
+</div>
+
+<div class="wrap app-grid">
+
+  <div class="matches">
+    <div class="card mc">
+      <div class="mc-top"><span class="comp">Ligue 1 · 21:00</span><span class="stamp">Verdict</span></div>
+      <div class="mc-teams">
+        <div class="team"><span class="crest" style="background:linear-gradient(120deg,#0A1E4A 42%,#D6122E 42% 58%,#0A1E4A 58%)">PSG</span><span>Paris SG</span></div>
+        <span class="vs">VS</span>
+        <div class="team"><span class="crest" style="background:#2FA9E0;color:#0A2A44">OM</span><span>Marseille</span></div>
+      </div>
+      <div class="odds">
+        <div class="odd pick"><small>1</small><b class="tnum">1.72</b></div>
+        <div class="odd"><small>N</small><b class="tnum">3.90</b></div>
+        <div class="odd"><small>2</small><b class="tnum">4.60</b></div>
+      </div>
+      <div class="mc-foot">
+        <div class="row"><span class="k">Conseillé</span><span class="v">Domicile — 1.72</span></div>
+        <div class="row"><span class="k">Proba estimée</span><span class="v tnum" style="color:var(--gold)">63 %</span></div>
+        <div class="row"><span class="k">Confiance</span><span class="v"><span class="meter"><i style="width:78%"></i></span>4/5</span></div>
+        <div class="row" style="border-top:0;padding-top:10px"><span class="k">Mise ¼ Kelly · 500 €</span><span class="v tnum" style="color:var(--gold)">14 €</span></div>
+      </div>
+    </div>
+
+    <div class="card mc">
+      <div class="mc-top"><span class="comp">ATP · 18:30</span><span class="stamp">Verdict</span></div>
+      <div class="mc-teams">
+        <div class="team"><span class="crest" style="background:#12324a">AS</span><span>A. Sinner</span></div>
+        <span class="vs">VS</span>
+        <div class="team"><span class="crest" style="background:#7a1f2b">CA</span><span>C. Alcaraz</span></div>
+      </div>
+      <div class="odds">
+        <div class="odd"><small>1</small><b class="tnum">2.05</b></div>
+        <div class="odd pick" style="grid-column:span 2"><small>Vainqueur — 2</small><b class="tnum">1.78</b></div>
+      </div>
+      <div class="mc-foot">
+        <div class="row"><span class="k">Conseillé</span><span class="v">Alcaraz — 1.78</span></div>
+        <div class="row"><span class="k">Proba estimée</span><span class="v tnum" style="color:var(--gold)">59 %</span></div>
+        <div class="row"><span class="k">Confiance</span><span class="v"><span class="meter"><i style="width:60%"></i></span>3/5</span></div>
+        <div class="row" style="border-top:0;padding-top:10px"><span class="k">Mise ¼ Kelly · 500 €</span><span class="v tnum" style="color:var(--gold)">9 €</span></div>
+      </div>
+    </div>
+
+    <div class="card mc">
+      <div class="mc-top"><span class="comp">NBA · 02:00</span><span class="stamp">Verdict</span></div>
+      <div class="mc-teams">
+        <div class="team"><span class="crest" style="background:#552583">LAL</span><span>Lakers</span></div>
+        <span class="vs">VS</span>
+        <div class="team"><span class="crest" style="background:#007A33">BOS</span><span>Celtics</span></div>
+      </div>
+      <div class="odds"><div class="odd"><small>1</small><b>1.95</b></div><div class="odd"><small>2</small><b>1.85</b></div><div class="odd"><small>—</small><b>—</b></div></div>
+      <div class="mc-foot"><div class="row"><span class="k">Proba estimée</span><span class="v">— %</span></div></div>
+      </div>
+    </div>
+
+  <div class="side">
+    <div class="card panel">
+      <h3>Gestion de mise</h3>
+      <div class="h-sub">Combien engager sur l'analyse sélectionnée.</div>
+      <div class="field"><span class="k">Bankroll</span><span class="v tnum">500 €</span></div>
+      <div class="field"><span class="k">Cote</span><span class="v tnum">1.72</span></div>
+      <div class="field"><span class="k">Proba estimée</span><span class="v tnum">63 %</span></div>
+      <div class="modes">
+        <span class="chip">Kelly</span><span class="chip on">¼ Kelly</span><span class="chip">À plat</span>
+      </div>
+      <div class="mm-out">
+        <div class="big tnum">14 €</div>
+        <small>2,8 % du bankroll · mode prudent</small>
+      </div>
+    </div>
+
+    <div class="card panel arb">
+      <h3>Arbitrage</h3>
+      <div class="h-sub">Surebets détectés en direct.</div>
+      <div class="blurwrap">
+        <div class="arb-list">
+          <div class="arb-item"><span>Tennis · Winamax / Betclic</span><span class="m">+2,4 %</span></div>
+          <div class="arb-item"><span>Basket · Unibet / PMU</span><span class="m">+1,8 %</span></div>
+          <div class="arb-item"><span>Foot · Betclic / Unibet</span><span class="m">+1,3 %</span></div>
+        </div>
+</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">Verdikt — analyses à titre informatif, aucun gain garanti. Jouer comporte des risques : endettement, dépendance. Interdit aux mineurs. · <a href="index.html" style="color:var(--muted)">Retour au site</a></div>
+</footer>
+
+</body>
+</html>

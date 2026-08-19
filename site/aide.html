@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verdikt — Guide complet</title>
+<meta name="description" content="Le guide complet de Verdikt : comment lire une analyse, gérer sa mise, comprendre le système de Kelly, et utiliser toutes les fonctionnalités.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="verdikt-logo.png">
+<link rel="canonical" href="https://parisverdikt.com/aide.html">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --ink:#0A0E17;--ink-2:#0D1220;--surface:#141A26;--surface-2:#182031;
+    --border:#232B3A;--border-2:#2E3850;--gold:#E9B24A;--gold-soft:#F0C878;
+    --emerald:#1FBF75;--red:#E5484D;--text:#F2F5FA;--muted:#9AA6B8;--muted-2:#6B7688;
+    --font-display:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:840px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-in{display:flex;align-items:center;gap:16px;height:60px;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .brand{font-family:var(--font-display);font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:.5em}
+  .brand .mark{width:26px;height:26px;border-radius:0;background:#0D1220;border:1px solid var(--border-2);display:grid;place-items:center}
+  .brand .mark svg{width:16px;height:16px;display:block}
+  .brand b{color:var(--gold)}
+  .nav-in .back{margin-left:auto;font-family:var(--font-display);font-weight:700;font-size:.85rem;color:var(--muted)}
+  .nav-in .back:hover{color:var(--gold)}
+  .hero{padding:48px 0 8px}
+  .hero .eyebrow{font-family:var(--font-display);font-weight:800;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;font-size:2.1rem;margin:12px 0 6px}
+  .hero p{color:var(--muted);margin:0}
+  .toc{background:linear-gradient(180deg,var(--surface),var(--ink-2));border:1px solid var(--border);border-radius:0;padding:18px 22px;margin:26px 0 8px}
+  .toc div{font-family:var(--font-display);font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+  @media(max-width:560px){.toc ol{columns:1}}
+  .toc li{margin:5px 0}
+  section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:80px}
+  section h2{font-family:var(--font-display);font-weight:800;font-size:1.35rem;margin:0 0 4px;color:var(--gold-soft)}
+  section h2 .n{color:var(--muted-2);font-size:1rem;margin-right:8px}
+  section h3{font-family:var(--font-display);font-weight:700;font-size:1.02rem;margin:20px 0 4px}
+  section p,section li{color:#D7DEEA}
+  ul,ol.steps{padding-left:20px}li{margin:6px 0}
+  .card{background:linear-gradient(180deg,var(--surface),var(--ink-2));border:1px solid var(--border);border-radius:0;padding:16px 18px;margin:14px 0}
+  .ex{background:rgba(31,191,117,.06);border:1px solid rgba(31,191,117,.3);border-radius:0;padding:14px 18px;margin:14px 0;font-size:.94rem}
+  .ex b{color:var(--emerald)}
+  .warn{background:rgba(233,178,74,.07);border:1px solid rgba(233,178,74,.3);border-radius:0;padding:14px 18px;margin:14px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-weight:700;font-size:.82rem}
+  td b{color:var(--gold-soft)}
+  .age{font-family:var(--font-display);font-weight:800;font-size:.7rem;color:#1A1406;background:var(--gold);border-radius:0;padding:2px 6px}
+  footer{padding:26px 0 60px;color:var(--muted-2);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 120 120"><path d="M31 58 L53 82 L91 34" fill="none" stroke="#E9B24A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></span>VER<b>DIKT</b></a>
+  <a class="back" href="/">← Retour aux analyses</a>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Guide complet</div>
+    <h1>Comment marche Verdikt</h1>
+    <p>Tout ce que fait l'app, expliqué simplement. Prends 5 minutes, tu en tireras bien plus.</p>
+  </div>
+
+  <div class="toc">
+    <div>Au sommaire</div>
+    <ol>
+      <li><a href="#board">Le tableau des matchs</a></li>
+      <li><a href="#recherche">La recherche &amp; les filtres</a></li>
+      <li><a href="#analyse">Lancer une analyse</a></li>
+      <li><a href="#lire">Lire une analyse</a></li>
+      <li><a href="#maj">Le bouton « Mettre à jour »</a></li>
+      <li><a href="#cotes">Les cotes &amp; la « value »</a></li>
+      <li><a href="#mise">La gestion de mise</a></li>
+      <li><a href="#kelly">Le système de Kelly</a></li>
+      <li><a href="app.html">Les offres</a></li>
+      <li><a href="#responsable">Jouer responsable</a></li>
+    </ol>
+  </div>
+
+  <section id="board">
+    <h2><span class="n">1</span>Le tableau des matchs</h2>
+    <p>La page d'accueil affiche <b>tous les matchs à venir, sur tous les sports</b> : football (du monde entier), basket, baseball, football américain, hockey, golf, F1… Chaque carte montre les deux équipes (ou l'épreuve), la compétition, la date et les <b>cotes du marché</b>.</p>
+    <p>Le fond de la page s'adapte au sport que tu regardes — une ambiance différente pour chaque discipline.</p>
+    <div class="warn"><b>Important :</b> le pronostic n'est <b>pas</b> affiché sur la carte. Il apparaît seulement quand tu <b>lances l'analyse</b> du match. C'est voulu : on ne balance pas un pronostic « à l'aveugle », on te donne d'abord le raisonnement.</div>
+  </section>
+
+  <section id="recherche">
+    <h2><span class="n">2</span>La recherche &amp; les filtres</h2>
+    <p>Deux façons de trouver un match :</p>
+    <ul>
+      <li><b>Les onglets par sport</b> (Tous, Football, Basket, Baseball…) filtrent l'affichage.</li>
+      <li><b>La barre de recherche</b> cherche dans <b>tous les sports</b> à la fois : tape un nom d'équipe, de joueur ou de compétition (« PSG », « Ligue 1 », « Lakers »…) et la liste se filtre en direct.</li>
+    </ul>
+  </section>
+
+  <section id="analyse">
+    <h2><span class="n">3</span>Lancer une analyse</h2>
+    <p>Clique sur n'importe quel match, puis sur <b>« Lancer l'analyse »</b>. Il faut un <b>compte</b> (gratuit, par e-mail, sans mot de passe) — c'est ce qui débloque l'analyse complète.</p>
+    <ol class="steps">
+      <li>Compte <b>gratuit</b> : une analyse approfondie offerte <b>chaque jour</b>.</li>
+      <li>Compte <b>Pro</b> : les analyses approfondies en <b>illimité</b>.</li>
+      <li>Les analyses les plus poussées (buteurs, score exact, combiné) sont accessibles à tous, en illimité.</li>
+    </ol>
+    <p>La première analyse prend quelques dizaines de secondes : on va chercher les infos du moment (blessures, compositions, forme) et on rédige. Ensuite elle est <b>mémorisée</b> et instantanée.</p>
+  </section>
+
+  <section id="lire">
+    <h2><span class="n">4</span>Lire une analyse</h2>
+    <p>Une analyse complète contient, dans l'ordre :</p>
+    <ul>
+      <li><b>Contexte</b> — l'enjeu du match et l'équilibre des forces, avec l'actualité récente.</li>
+      <li><b>Forme récente</b> et <b>confrontations directes</b>.</li>
+      <li><b>Statistiques clés</b> — buts marqués/encaissés, possession, etc.</li>
+      <li><b>Forces &amp; points de vigilance</b> de chaque équipe.</li>
+      <li><b>Joueurs clés</b> et <b>buteurs probables</b> (avec une cote estimée).</li>
+      <li><b>Scénario probable</b> du match.</li>
+      <li><b>Le verdict</b> — le marché conseillé et pourquoi, avec la <b>mise conseillée</b>.</li>
+      <li><b>Prédiction chiffrée</b> — score exact, marge, total de buts, double chance.</li>
+      <li><b>Le combiné du match</b> — une sélection cohérente si tu veux jouer un pari combiné.</li>
+      <li><b>Où est la value</b> et <b>le principal risque</b> — pour parier en connaissance de cause.</li>
+    </ul>
+    <p>On ne promet jamais un gain. On te donne une lecture honnête et la discipline qui va avec.</p>
+  </section>
+
+  <section id="maj">
+    <h2><span class="n">5</span>Le bouton « Mettre à jour »</h2>
+    <p>Le sport bouge vite (une blessure de dernière minute, une compo qui tombe). Le bouton <b>« ↻ Mettre à jour »</b> relance la recherche des infos les plus récentes. S'il y a du nouveau, l'analyse est corrigée et te le signale. Pour éviter les abus, une mise à jour n'est possible que toutes les quelques minutes.</p>
+  </section>
+
+  <section id="cotes">
+    <h2><span class="n">6</span>Les cotes &amp; la « value »</h2>
+    <p>La <b>cote</b> d'un pari, c'est ce que te paie l'opérateur si tu gagnes (cote 2,00 = tu doubles ta mise). Une cote correspond à une probabilité implicite : cote 2,00 ≈ 50 % de chances selon le marché.</p>
+    <p>Il y a <b>« de la value »</b> quand <b>notre</b> probabilité estimée est <b>supérieure</b> à celle de la cote. Autrement dit : le marché sous-estime une issue, et c'est là qu'un pari devient intéressant sur la durée. C'est ce que l'analyse met en évidence.</p>
+  </section>
+
+  <section id="mise">
+    <h2><span class="n">7</span>La gestion de mise</h2>
+    <p>En haut à droite, tu règles ta <b>bankroll</b> — l'argent que tu consacres aux paris (jamais l'argent du quotidien !). À partir de là, l'app calcule pour chaque pari une <b>mise conseillée</b> adaptée à ton capital et à la confiance de l'analyse.</p>
+    <p>Tu choisis un <b>mode</b> de mise : <b>Kelly</b>, <b>½ Kelly</b>, <b>¼ Kelly</b> ou <b>à plat</b>. On t'explique juste en dessous.</p>
+    <div class="ex"><b>Petites bankrolls :</b> même avec 20 €, l'app affiche la mise juste, au centime près (par ex. 0,25 €). Arrondis ensuite à la mise minimale de ton opérateur.</div>
+  </section>
+
+  <section id="kelly">
+    <h2><span class="n">8</span>Le système de Kelly (important)</h2>
+    <p>Le <b>critère de Kelly</b> est une formule qui répond à une question simple : « combien miser sur ce pari ? ». Sa réponse : une <b>fraction de ta bankroll</b> proportionnelle à ton avantage et à la cote, calculée pour faire grossir ton capital le plus vite possible… <b>sans risquer de tout perdre</b>.</p>
+    <p>Mais le Kelly « plein » est <b>très agressif</b> : si ton estimation est un peu optimiste (ça arrive toujours), tu subis de grosses variations. C'est pour ça qu'on l'atténue :</p>
+    <table>
+      <tr><th>Mode</th><th>Ce que tu mises</th><th>Pour qui</th></tr>
+      <tr><td><b>Kelly</b></td><td>La mise « optimale » pleine</td><td>Agressif, gros écarts — déconseillé</td></tr>
+      <tr><td><b>½ Kelly</b></td><td>La moitié</td><td>Équilibré</td></tr>
+      <tr><td><b>¼ Kelly</b> (défaut)</td><td>Le quart</td><td>Le plus stable — recommandé</td></tr>
+      <tr><td><b>À plat</b></td><td>Toujours ~2 % de la bankroll</td><td>Simple et prudent</td></tr>
+    </table>
+    <p><b>Pourquoi ¼ Kelly par défaut ?</b> Parce qu'il garde presque tout le rendement du Kelly plein, avec <b>bien moins de risque de ruine</b>. C'est le choix des parieurs disciplinés. En clair : on mise petit quand on doute, un peu plus quand la value est forte, jamais tout d'un coup.</p>
+    <div class="ex">Exemple : bankroll 500 €, une value modérée → ¼ Kelly conseille par ex. <b>10 €</b>. En Kelly plein, ce serait ~40 € : plus de rendement théorique, mais des montagnes russes bien plus violentes.</div>
+    <div class="warn">Aucune méthode de mise ne transforme un mauvais pari en bon pari. Kelly optimise <b>combien</b> miser, pas <b>quoi</b> parier. La value se joue sur le <b>volume</b> et la discipline, jamais sur un coup isolé.</div>
+  </section>
+
+  <section id="offres">
+    <h2><span class="n">9</span>Les offres</h2>
+    <p>Tout est gratuit : analyses illimitées sur tous les sports, prédictions chiffrées et scanner d'opportunités, sans compte ni abonnement. On propose aussi une <b>formation à l'arbitrage</b> en visio.</p>
+    <p><a href="app.html">Ouvrir l'app →</a></p>
+    <h3>Le parrainage</h3>
+  </section>
+
+  <section id="responsable">
+    <h2><span class="n">10</span>Jouer responsable</h2>
+    <p>Verdikt n'est pas un opérateur de paris et ne prend aucun pari. Les paris comportent des risques (dépendance, endettement) et sont réservés aux majeurs. Ne mise que ce que tu peux te permettre de perdre.</p>
+    <p>Besoin d'aide ? <b>Joueurs Info Service — 09 74 75 13 13</b> (non surtaxé) · <a href="https://www.joueurs-info-service.fr" target="_blank" rel="noopener">joueurs-info-service.fr</a> · <a href="legal.html#responsable">Notre page jeu responsable</a>.</p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <span class="age">18+</span> Verdikt — analyses à titre informatif, aucun gain garanti.<br>
+  <span style="opacity:.75">© 2026 Defi Consulting · <a href="/">Analyses</a> · <a href="app.html">Offres</a> · <a href="resultats.html">Résultats</a> · <a href="faq.html">FAQ</a> · <a href="legal.html">Légal</a></span>
+</div></footer>
+</body>
+</html>

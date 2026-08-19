@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.vercel
+site/.vercel
+.env
+.env.*
+!.env.example
+.odds.secret
+.vk.secret
+.pplx.secret
+*.secret
+.DS_Store
